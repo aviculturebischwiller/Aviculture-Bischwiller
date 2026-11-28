@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
-<meta name="theme-color" content="#FFF8EC">
+<meta name="theme-color" content="#101a12">
 <link rel="canonical" href="https://aviculturebischwiller.github.io/">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Société d’Aviculture de Bischwiller">
 <meta property="og:title" content="Exposition de pigeons à Bischwiller, 16 et 17 janvier 2027"><meta property="og:description" content="Exposition de pigeons de race, samedi 16 et dimanche 17 janvier 2027, salle Adrien Zeller à Bischwiller."><meta property="og:url" content="https://aviculturebischwiller.github.io/"><meta property="og:image" content="https://aviculturebischwiller.github.io/favicon.png">
@@ -1077,6 +1077,56 @@ html body .gbox{background:linear-gradient(135deg,rgba(255,214,90,.92),rgba(255,
 }
 @media(prefers-reduced-motion:reduce){.lg-amb i{animation:none}}
 body.vol-on .nav,body.vol-on #coq,body.vol-on .hen-bubble,body.vol-on .hen-chat,body.vol-on .yr-pill,body.vol-on .fx-p{opacity:0!important;pointer-events:none!important;transition:opacity .35s ease}
+</style>
+<style id="glass-theme">
+/* ===== Style « verre » aux couleurs de l'aviculture : vert ferme, paille, jaune d'œuf, rouge de crête, crème ===== */
+:root{--gn:#2a1a0a;--g-fill:rgba(24,30,14,.38);--g-line:rgba(255,236,190,.38);--g-bf:blur(22px) saturate(1.6);
+--g-sh:0 1.4rem 3rem -1.2rem rgba(10,8,2,.6),inset 0 1px 0 rgba(255,236,190,.45),inset 0 -1px 0 rgba(255,236,190,.06)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--g-fill:rgba(36,40,22,.94)}}
+@media (prefers-reduced-transparency:reduce){:root{--g-fill:rgba(36,40,22,.96)}}
+html{background:#101a12}
+[data-tone],body,body[data-tone]{--bg:#1c1a0f;--fg:#FFF8E7;--accent:#FFC83D;--accent-fg:#2a1a0a}
+body,body[data-tone]{background:transparent!important;color:#FFF8E7}
+main [data-tone]:not(#vol){background:transparent}
+.lg-amb{background:linear-gradient(180deg,#101a12 0%,#1f3321 36%,#5b3418 70%,#a8601c 100%)}
+.lg-amb i{opacity:.45}
+.lg-amb i:nth-child(1){background:radial-gradient(circle,#FFC83D,transparent 65%)}
+.lg-amb i:nth-child(2){background:radial-gradient(circle,#c9421c,transparent 65%)}
+.lg-amb i:nth-child(3){background:radial-gradient(circle,#f1deb0,transparent 65%)}
+.hero::before{background:linear-gradient(180deg,rgba(16,26,18,.45) 0%,rgba(16,26,18,.12) 30%,rgba(26,16,6,.72) 100%)}
+.hero::after{display:none}
+/* Introduction : scènes dans les tons de la ferme */
+.v-stage>.v-sc:nth-child(1)>.v-bg{background:radial-gradient(circle at 50% 80%,#FFC83D 0,#e0902c 14%,transparent 38%),linear-gradient(#101a12 0%,#2c4a2a 48%,#c9873a 80%,#FFC83D 100%)!important}
+.v-stage>.v-sc:nth-child(2)>.v-bg{background:linear-gradient(#efe6cf,#f7efdc)!important}
+.v-stage>.v-sc:nth-child(3)>.v-bg{background:linear-gradient(#101a12 0%,#2f4a24 52%,#c9873a 100%)!important}
+.v-stage>.v-sc:nth-child(4)>.v-bg{background:radial-gradient(circle at 50% 50%,#3a2a1a,#140d06 70%)!important}
+.v-stage>.v-sc:nth-child(5)>.v-bg{background:radial-gradient(circle at 50% 40%,#d9532a,#b8321c 55%,#7a1f10)!important}
+/* Navigation : onglets en verre */
+.nav{background:var(--g-fill)!important;-webkit-backdrop-filter:var(--g-bf)!important;backdrop-filter:var(--g-bf)!important;border:1px solid var(--g-line)!important;color:#FFF8E7;box-shadow:var(--g-sh)}
+.tabs .ind{background:rgba(255,200,61,.30)!important;box-shadow:inset 0 1px 0 rgba(255,236,190,.55),0 .35rem 1rem -.4rem rgba(10,8,2,.45)}
+a.tab{color:rgba(255,248,231,.8)}
+a.tab[aria-current="page"],a.tab:hover{color:#FFF8E7}
+/* Cartes en verre */
+.rows li,.fi,.panel,.out,.cd-g>div,.info>div:not(.info-map),#contact dl>div,.ticket{background:var(--g-fill);border:1px solid var(--g-line);border-radius:1.6rem;-webkit-backdrop-filter:var(--g-bf);backdrop-filter:var(--g-bf);box-shadow:var(--g-sh)}
+.rows li:last-child,.feed li:last-child .fi{border:1px solid var(--g-line)}
+.rows li,.feed li{margin-bottom:.8rem}
+.rows li,.fi{padding-inline:1.4rem}
+.panel{padding:clamp(1.2rem,4vw,2.2rem)}
+.info>div:not(.info-map),#contact dl>div{padding:1rem 1.3rem;margin-bottom:.7rem}
+.cd-g>div{border-radius:1.1rem}
+.ticket{border-radius:2rem}
+.tk-stub.pg{background:rgba(255,236,190,.1)}
+.map{border:1px solid var(--g-line);border-radius:1.6rem;box-shadow:var(--g-sh)}
+.band{background:var(--g-fill);color:#FFF8E7;border-block:1px solid var(--g-line);-webkit-backdrop-filter:var(--g-bf);backdrop-filter:var(--g-bf)}
+.ch-fig{color:#2a1a0a}
+.hbc-in{--bg:#FFF8E7;--fg:#2a1a0a;--accent:#a73c17;--accent-fg:#fff;background:rgba(255,248,231,.78);color:#2a1a0a;-webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8);border:1px solid rgba(255,248,231,.85);border-radius:2rem}
+/* Boutons : jaune d'œuf + verre */
+.btn,.hero .btn,.xs .btn{background:#FFC83D;color:var(--gn);border:1px solid #FFC83D;box-shadow:0 .6rem 1.6rem -.8rem rgba(10,8,2,.6)}
+.btn.alt,.hero .btn.alt,.ticket .btn.alt{background:var(--g-fill);color:#FFF8E7;border:1px solid var(--g-line);-webkit-backdrop-filter:var(--g-bf);backdrop-filter:var(--g-bf)}
+.btn:hover,.hero .btn:hover,.btn.alt:hover,.ticket .btn.alt:hover{background:rgba(255,200,61,.28)!important;color:#FFF8E7!important;border-color:rgba(255,200,61,.7)}
+.badge{background:rgba(255,200,61,.24);color:#FFF8E7;border:1px solid var(--g-line);-webkit-backdrop-filter:var(--g-bf);backdrop-filter:var(--g-bf)}
+.pill{background:var(--g-fill);color:#FFF8E7;border:1px solid var(--g-line);-webkit-backdrop-filter:var(--g-bf);backdrop-filter:var(--g-bf)}
+.pill[aria-pressed="true"]{background:#FFC83D;color:var(--gn)}
 </style>
 </head>
 <body data-tone="shell"><div class="lg-amb" aria-hidden="true"><i></i><i></i><i></i></div><script>document.body.classList.add("vol-on");setTimeout(function(){if(!window.__vol)document.body.classList.remove("vol-on")},4000)</script>
