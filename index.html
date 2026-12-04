@@ -1241,6 +1241,64 @@ body.gaming .prog{display:none}
 .lb-x{position:absolute;top:calc(1rem + env(safe-area-inset-top,0px));right:1rem;width:2.8rem;height:2.8rem;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:1.05rem;cursor:pointer}
 html:has(body.lb-open){overflow:hidden}
 body.lb-open .cta,body.lb-open .pal{display:none}
+
+/* verre un peu plus dense */
+:root{--g-fill:rgba(30,34,56,.52)}
+html[data-theme="light"]{--g-fill:rgba(255,255,255,.72)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--g-fill:rgba(var(--bgrgb),.94)}}
+/* catalogue des races */
+.cat{margin-top:2.4rem}
+.cat h3{font-size:1.6rem;margin:0 0 .3rem}
+.cat-q{width:100%;box-sizing:border-box;margin:.8rem 0;padding:.9rem 1.2rem;border-radius:99px;border:1px solid var(--g-line);background:var(--g-fill);color:var(--fg);font:inherit;font-size:1rem;-webkit-backdrop-filter:var(--g-bf);backdrop-filter:var(--g-bf);box-shadow:var(--g-sh);outline:0}
+.cat-q:focus{border-color:var(--ac)}
+.cat-t{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem}
+.cat-t button{padding:.5rem .95rem;border-radius:99px;border:1px solid var(--g-line);background:var(--g-fill);color:var(--fg);font-weight:600;font-size:.85rem;font-family:inherit;cursor:pointer}
+.cat-t button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:var(--acfg)}
+.cat-n{opacity:.75;font-size:.85rem;margin:.2rem 0 .8rem}
+.cat-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+.cat-l li{padding:.45rem .85rem;border-radius:99px;background:rgba(var(--fgrgb),.11);border:1px solid rgba(var(--fgrgb),.14);font-size:.88rem}
+.cat-l li small{opacity:.6;margin-left:.35rem}
+
+/* catalogue propre : catégories, liste par lettre, fiche */
+.cat-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-bottom:.9rem}
+@media (min-width:40rem){.cat-tiles{grid-template-columns:repeat(4,1fr)}}
+.cat-tiles button{display:grid;gap:.1rem;justify-items:start;padding:.9rem 1rem;border-radius:1.4rem;border:1px solid var(--g-line);background:var(--g-fill);color:var(--fg);font-family:inherit;text-align:left;cursor:pointer;-webkit-backdrop-filter:var(--g-bf);backdrop-filter:var(--g-bf);box-shadow:var(--g-sh);transition:scale .35s cubic-bezier(.34,1.56,.64,1),background-color .25s}
+.cat-tiles button:active{scale:.96}
+.cat-tiles i{font-style:normal;font-size:1.5rem}
+.cat-tiles b{font-size:1rem}
+.cat-tiles small{opacity:.7;font-size:.78rem}
+.cat-tiles button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:var(--acfg)}
+.cat-g{margin:0 0 1.1rem;content-visibility:auto;contain-intrinsic-size:auto 220px}
+.cat-h{margin:0 0 .4rem .9rem;font-size:.82rem;font-weight:700;letter-spacing:.08em;color:var(--ac)}
+.cat-card{list-style:none;margin:0;padding:0;border-radius:1.4rem;overflow:hidden;background:var(--g-fill);border:1px solid var(--g-line);box-shadow:var(--g-sh)}
+.cat-card li+li{border-top:1px solid rgba(var(--fgrgb),.1)}
+.cat-card button{display:flex;align-items:center;gap:.7rem;width:100%;padding:.9rem 1.1rem;background:none;border:0;color:var(--fg);font-family:inherit;font-size:1rem;text-align:left;cursor:pointer;transition:background-color .2s}
+.cat-card button:active{background:rgba(var(--fgrgb),.14)}
+.cat-card button span{flex:1}
+.cat-card button small{opacity:.6;font-size:.78rem}
+.cat-card button::after{content:"›";opacity:.5;font-size:1.4rem;line-height:1}
+.sh{position:fixed;inset:0;z-index:880;display:flex;align-items:flex-end;justify-content:center}
+.sh[hidden]{display:none}
+.sh-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .35s}
+.sh.on .sh-bg{opacity:1}
+.sh-p{position:relative;width:min(100%,34rem);max-height:86vh;overflow:auto;border-radius:2rem 2rem 0 0;background:rgba(var(--bgrgb),.8);-webkit-backdrop-filter:blur(34px) saturate(1.8);backdrop-filter:blur(34px) saturate(1.8);border:1px solid var(--g-line);border-bottom:0;box-shadow:0 -1rem 3rem rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);color:var(--fg);transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(1.4rem + env(safe-area-inset-bottom,0px))}
+.sh.on .sh-p{transform:none}
+@media (min-width:40rem){.sh{align-items:center}.sh-p{border-radius:2rem;border-bottom:1px solid var(--g-line)}}
+.sh-grab{padding:.7rem 0 .6rem;touch-action:none;cursor:grab}
+.sh-grab i{display:block;width:2.6rem;height:.3rem;border-radius:9px;background:rgba(var(--fgrgb),.35);margin:0 auto}
+.sh-x{position:absolute;top:.7rem;right:.8rem;width:2.2rem;height:2.2rem;border-radius:50%;border:0;background:rgba(var(--fgrgb),.16);color:var(--fg);cursor:pointer;z-index:2}
+.sh-img{display:block;width:calc(100% - 2rem);margin:0 1rem;height:min(38vh,16rem);object-fit:cover;border-radius:1.4rem;background:rgba(var(--fgrgb),.1);animation:shIn .6s ease both}
+@keyframes shIn{from{opacity:0;transform:scale(.97)}}
+.sh-b{padding:1rem 1.4rem .2rem}
+.sh-b small{color:var(--ac);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.sh-b h3{margin:.2rem 0 .7rem;font-size:1.7rem;line-height:1.1}
+.sh-b p{margin:0 0 1rem;line-height:1.55;opacity:.92}
+.sh-go{display:inline-block;padding:.7rem 1.2rem;border-radius:99px;background:var(--ac);color:var(--acfg);font-weight:700;text-decoration:none;font-size:.9rem;margin-bottom:.9rem}
+.sh-b .sh-cr{font-size:.74rem;opacity:.6;margin:0}
+.sh-sk{height:.8rem;border-radius:9px;margin:.55rem 0;background:linear-gradient(90deg,rgba(var(--fgrgb),.1),rgba(var(--fgrgb),.24),rgba(var(--fgrgb),.1));background-size:200% 100%;animation:shk 1.2s linear infinite}
+@keyframes shk{to{background-position:-200% 0}}
+html:has(body.sh-open){overflow:hidden}
+body.sh-open .cta,body.sh-open .pal{display:none}
 </style>
 </head>
 <body data-tone="shell"><div class="lg-amb" aria-hidden="true"><i></i><i></i><i></i></div><script>document.body.classList.add("vol-on");setTimeout(function(){if(!window.__vol)document.body.classList.remove("vol-on")},4000)</script>
@@ -1667,7 +1725,7 @@ body.lb-open .cta,body.lb-open .pal{display:none}
 <tbody>
 <tr><td>Formulaire « Aide »</td><td>Nom, prénom, motif, téléphone ou e-mail, message</td><td>Répondre à votre demande (intérêt légitime de l’association, et votre demande)</td><td>12 mois après le dernier échange</td></tr>
 <tr><td>Formulaire « Inscription à l’exposition »</td><td>Nom, prénom, adresse, téléphone, race et nombre d’animaux</td><td>Organiser votre participation à l’exposition (mesures précontractuelles)</td><td>Jusqu’à la fin de l’exposition, puis 12 mois</td></tr>
-<tr><td>Poule savante (chat)</td><td>Votre question</td><td>Vous répondre. Elle n’est pas enregistrée par l’association. Si aucune réponse intégrée n’existe, des mots-clés sont envoyés à Wikipédia (Wikimedia Foundation, États-Unis). Ne saisissez aucune donnée personnelle.</td><td>Non conservée</td></tr>
+<tr><td>Poule savante (chat)</td><td>Votre question</td><td>Vous répondre. Elle n’est pas enregistrée par l’association. Si aucune réponse intégrée n’existe, des mots-clés sont envoyés à Wikipédia (Wikimedia Foundation, États-Unis). Ne saisissez aucune donnée personnelle. Même principe pour les fiches de races et les cartes de la basse-cour : lorsque vous touchez une race, son nom est envoyé à Wikipédia (Wikimedia Foundation, États-Unis), qui reçoit alors votre adresse IP, pour afficher le résumé et la photo.</td><td>Non conservée</td></tr>
 <tr><td>Journaux techniques</td><td>Adresse IP, date, navigateur</td><td>Sécurité et fonctionnement, conservés par l’hébergeur (obligation légale)</td><td>12 mois maximum</td></tr>
 </tbody></table>
 <p>Aucune donnée n’est vendue ni utilisée pour de la prospection. Les champs marqués obligatoires sont nécessaires pour traiter votre demande ; sans eux, nous ne pouvons pas vous répondre.</p>
@@ -1712,9 +1770,10 @@ body.lb-open .cta,body.lb-open .pal{display:none}
 </div></section>
 </div>
   <div id="v-faq" hidden><section data-tone="sage" style="padding-top:clamp(7rem,14vw,10rem)"><div class="wrap"><a class="back" href="#aide">Retour à l’aide</a><h2>Questions fréquentes</h2><p class="sub">Les réponses aux questions qu’on nous pose le plus souvent. Pas trouvé la vôtre ? <a href="#aide">Écrivez-nous</a>, ou découvrez <a href="#races">les races</a>.</p><div class="faq"><details><summary>Quand et où a lieu la prochaine exposition ?</summary><p>Exposition de pigeons les samedi 16 et dimanche 17 janvier 2027, salle Adrien Zeller, 10 rue des Casernes à Bischwiller. Les horaires seront publiés sur le site dès qu’ils sont confirmés.</p></details><details><summary>Peut-on venir voir l’exposition sans être éleveur ?</summary><p>Oui : les éleveurs y présentent leurs plus beaux animaux au public et à un jury. Venez découvrir les races et discuter avec les passionnés.</p></details><details><summary>Comment inscrire mes animaux ?</summary><p>Avec la page « S’inscrire ». Les inscriptions ouvrent avant chaque exposition ; elles sont fermées pour le moment. Pour toute question, appelez le président, Michel Hattermann, au 06 89 08 77 07.</p></details><details><summary>Qui sommes-nous ?</summary><p>Une association de droit local d’Alsace-Moselle, fondée en 1908, qui réunit des éleveurs amateurs de volailles, de pigeons et de lapins de race, et qui protège aussi les oiseaux.</p></details><details><summary>J’ai une question sur mes poules, pigeons ou lapins.</summary><p>Demandez à la Poule savante du site, ou écrivez-nous avec le formulaire de la page Aide : un éleveur de l’association vous répondra.</p></details><details><summary>Vous cherchez de vieilles photos du club ?</summary><p>Oui ! Vieilles photos, souvenirs, diplômes : écrivez-nous depuis la page Aide, ils compléteront l’histoire de la société.</p></details><details><summary>Comment rester au courant ?</summary><p>Rejoignez le <a href="https://www.facebook.com/share/g/18Lyp25KPT/?mibextid=wwXIfr" target="_blank" rel="noopener">groupe Facebook</a> de la société, ou revenez sur la page Actualité.</p></details><details><summary>Que devient mon message ou mon inscription ?</summary><p>Vos informations ne servent qu’à répondre à votre demande ou organiser l’exposition. Détails dans la <a href="#confidentialite">politique de confidentialité</a>.</p></details></div></div></section></div>
-<div id="v-races" hidden><section data-tone="sage" style="padding-top:clamp(7rem,14vw,10rem)"><div class="wrap"><a class="back" href="#aide">Retour à l’aide</a><h2>Les races</h2><p class="sub">Quelques exemples parmi les volailles, pigeons et lapins que nos éleveurs présentent. Venez en découvrir beaucoup d’autres à l’exposition !</p><div class="races"><article class="race"><h3>🐓 Les poules</h3><p>Du poulailler de fond de cour aux grandes races de concours.</p><ul><li><b>Marans</b> : connue pour ses œufs bruns très foncés.</li><li><b>Brahma</b> : grande poule calme, aux pattes emplumées.</li><li><b>Wyandotte</b> : robuste, souvent à plumage bordé de contraste.</li></ul></article><article class="race"><h3>🕊️ Les pigeons</h3><p>Des centaines de races, élevées pour leur forme, leur couleur ou leur vol.</p><ul><li><b>Paon</b> : la queue relevée en éventail.</li><li><b>Boulant</b> : gonfle son jabot pour parader.</li><li><b>Voyageur</b> : célèbre pour retrouver son pigeonnier de très loin.</li></ul></article><article class="race"><h3>🐇 Les lapins</h3><p>Des géants aux petits formats, tous élevés avec soin.</p><ul><li><b>Bélier</b> : longues oreilles tombantes.</li><li><b>Géant des Flandres</b> : l’un des plus grands lapins domestiques.</li><li><b>Nain de couleurs</b> : petit lapin compact aux robes variées.</li></ul></article></div><a class="xlink" href="#faq">Questions fréquentes →</a></div></section></div>
+<div id="v-races" hidden><section data-tone="sage" style="padding-top:clamp(7rem,14vw,10rem)"><div class="wrap"><a class="back" href="#aide">Retour à l’aide</a><h2>Les races</h2><p class="sub">Quelques exemples parmi les volailles, pigeons et lapins que nos éleveurs présentent. Venez en découvrir beaucoup d’autres à l’exposition !</p><div class="races"><article class="race"><h3>🐓 Les poules</h3><p>Du poulailler de fond de cour aux grandes races de concours.</p><ul><li><b>Marans</b> : connue pour ses œufs bruns très foncés.</li><li><b>Brahma</b> : grande poule calme, aux pattes emplumées.</li><li><b>Wyandotte</b> : robuste, souvent à plumage bordé de contraste.</li></ul></article><article class="race"><h3>🕊️ Les pigeons</h3><p>Des centaines de races, élevées pour leur forme, leur couleur ou leur vol.</p><ul><li><b>Paon</b> : la queue relevée en éventail.</li><li><b>Boulant</b> : gonfle son jabot pour parader.</li><li><b>Voyageur</b> : célèbre pour retrouver son pigeonnier de très loin.</li></ul></article><article class="race"><h3>🐇 Les lapins</h3><p>Des géants aux petits formats, tous élevés avec soin.</p><ul><li><b>Bélier</b> : longues oreilles tombantes.</li><li><b>Géant des Flandres</b> : l’un des plus grands lapins domestiques.</li><li><b>Nain de couleurs</b> : petit lapin compact aux robes variées.</li></ul></article></div><div class="cat"><h3>Catalogue des races</h3><p class="sub">Touchez une race pour voir sa fiche : un résumé et une photo venus de Wikipédia.</p><input class="cat-q" id="catQ" type="search" placeholder="Chercher une race dans toutes les catégories…" aria-label="Chercher une race" autocomplete="off"><div class="cat-tiles" id="catT"><button type="button" data-k="poules" aria-pressed="false"><i>🐓</i><b>Poules</b><small></small></button><button type="button" data-k="pigeons" aria-pressed="false"><i>🕊️</i><b>Pigeons</b><small></small></button><button type="button" data-k="lapins" aria-pressed="false"><i>🐇</i><b>Lapins</b><small></small></button><button type="button" data-k="autres" aria-pressed="false"><i>🦆</i><b>Autres volailles</b><small></small></button></div><p class="cat-n" id="catN" aria-live="polite"></p><div id="catL"></div></div><a class="xlink" href="#faq">Questions fréquentes →</a></div></section></div>
 <footer><div class="wrap">© Société d’Aviculture de Bischwiller<nav class="legal-links" aria-label="Informations légales"><a href="#mentions">Mentions légales</a><a href="#confidentialite">Confidentialité</a><a href="#faq">Questions fréquentes</a><a href="#races">Les races</a><a href="#cookies">Cookies</a><a href="#" id="cbManage">Gérer mes cookies</a><a href="#cgu">Conditions d’utilisation</a><a href="licencies.html">Espace licenciés</a></nav></div></footer>
 </main>
+<div class="sh" id="sh" hidden role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sh-bg" data-x></div><div class="sh-p"><div class="sh-grab" id="shG"><i></i></div><button type="button" class="sh-x" data-x aria-label="Fermer">✕</button><img class="sh-img" id="shI" alt="" hidden><div class="sh-b"><small id="shK"></small><h3 id="shT"></h3><div id="shE"></div><a class="sh-go" id="shW" target="_blank" rel="noopener">Lire sur Wikipédia ↗</a><p class="sh-cr">Texte et photo : Wikipédia, sous licence libre. Auteurs et licence sur la page de l’article.</p></div></div></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo agrandie"><img alt=""><button type="button" class="lb-x" aria-label="Fermer">✕</button></div>
 <button class="pal" id="pal" type="button" aria-label="Apparence du site" aria-expanded="false">🎨</button>
@@ -3649,9 +3708,9 @@ requestAnimationFrame(step);
   /* chiffres qui défilent */
   var END=Date.parse("2027-01-17T23:59:59+01:00");
   function val(el){var n=el.dataset.n;return n==="age"?new Date().getFullYear()-1908:n==="days"?Math.max(0,Math.ceil((Date.parse("2027-01-16T00:00:00+01:00")-Date.now())/864e5)):+n;}
-  function run(el){var to=val(el);if(reduce){el.textContent=to;return;}var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1){requestAnimationFrame(f);}})(t0);}
+  function run(el){var to=val(el);if(!isFinite(to)){return;}if(reduce){el.textContent=to;return;}var t0=performance.now();(function f(){var p=Math.min(1,(performance.now()-t0)/1300);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1){requestAnimationFrame(f);}})(t0);}
   var nums=[].slice.call(document.querySelectorAll(".stat b"));
-  nums.forEach(function(el){el.textContent=val(el);});
+  nums.forEach(function(el){var v=val(el);if(isFinite(v)){el.textContent=v;}else if(el.dataset.n==="days"){el.parentNode.hidden=true;}});
   if(Date.now()>END){var d=document.querySelector('.stat b[data-n="days"]');if(d){d.parentNode.hidden=true;}}
   if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.unobserve(en.target);run(en.target);}});},{threshold:.6});nums.forEach(function(el){io.observe(el);});}
   /* galerie : les photos viennent de celles déjà dans la page */
@@ -3687,7 +3746,7 @@ requestAnimationFrame(step);
     var col=[getComputedStyle(document.documentElement).getPropertyValue("--ac").trim()||"#0A84FF","#fff","#ff375f","#ffd60a","#30d158","#64d2ff"],
     P=[];for(var i=0;i<120;i++){var a=-Math.PI/2+(Math.random()-.5)*1.5,v=9+Math.random()*10;P.push({x:W/2,y:H*.72,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:6+Math.random()*7,h:4+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:col[i%col.length]});}
     var t0=performance.now();
-    (function f(t){var k=(t-t0)/2800;x.clearRect(0,0,W,H);
+    (function f(){var k=(performance.now()-t0)/2800;x.clearRect(0,0,W,H);
       P.forEach(function(p){p.vy+=.32;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.globalAlpha=Math.max(0,1-Math.max(0,k-.6)/.4);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});
       if(k<1){requestAnimationFrame(f);}else{c.remove();}})(t0);
   }
@@ -3695,11 +3754,79 @@ requestAnimationFrame(step);
   /* petite vibration aux boutons (Android, et iPhone récents) */
   var hl=document.createElement("label");hl.setAttribute("aria-hidden","true");hl.style.cssText="position:fixed;left:-9999px;top:0;opacity:0;pointer-events:none";hl.innerHTML='<input type="checkbox" switch tabindex="-1">';b.appendChild(hl);
   document.addEventListener("click",function(e){
-    if(e.target.closest&&e.target.closest(".btn,.cta,.pill,.xlink,a.tab,.cb-b button,.pal,.seg button,.dots button,.fi,.faq summary,.gal-i img,.lb-x")){
+    if(e.target.closest&&e.target.closest(".btn,.cta,.pill,.xlink,a.tab,.cb-b button,.pal,.seg button,.dots button,.fi,.faq summary,.gal-i img,.lb-x,.cat-card button,.cat-tiles button,.sh-x")){
       try{if(navigator.vibrate){navigator.vibrate(8);return;}}catch(err){}
       hl.click();
     }
   },true);
+})();
+</script>
+<script>
+(function(){
+  var D={
+  poules:"Ameraucana,Ancône,Andalouse bleue,Appenzeller,Araucana,Ardennaise,Asil,Australorp,Ayam Cemani,Barbezieux,Barbu d’Anvers,Barbu d’Uccle,Barbu de Watermael,Barbu du Thuin,Barnevelder,Bielefelder,Brahma,Brakel,Bresse,Buckeye,Campine,Chabo,Chantecler,Cochin,Combattant anglais,Combattant de Bruges,Combattant de Liège,Combattant du Nord,Cornish,Cou nu du Forez,Coucou de Malines,Coucou de Rennes,Courtes-pattes,Cream Legbar,Crèvecœur,Cubalaya,Delaware,Dominique,Dorking,Faverolles,Frisée,Gâtinaise,Gauloise dorée,Géline de Touraine,Gournay,Hambourg,Houdan,Huppée de Hollande,Ixworth,Janzé,Java,Jersey Géant,Ko-Shamo,La Flèche,Lakenvelder,Langshan,Leghorn,Malais,Marans,Marsh Daisy,Minorque,Nankin,New Hampshire,Noire du Berry,Onagadori,Orloff,Orpington,Padoue,Pékin,Phénix,Plymouth Rock,Poule de Challans,Poule du Mans,Poule soie,Redcap,Rhénane,Rhode Island,Rosecomb,Scots Dumpy,Scots Grey,Sebright,Serama,Shamo,Sulmtaler,Sultan,Sumatra,Sussex,Vorwerk,Welsummer,Wyandotte,Yokohama".split(","),
+  pigeons:"Anversois,Archange,Bagadais,Barbe,Biset,Birmingham Roller,Boulant anglais,Boulant de Brno,Boulant de Gand,Boulant de Pomeranie,Boulant de Voorburg,Boulant hollandais,Boulant romain,Budapest,Capucin,Carneau,Cauchois,Chouette africaine,Chouette chinoise,Culbutant anglais,Culbutant danois,Culbutant de Komorn,Culbutant oriental,Cumulet,Damascène,Danzig,Dragon,Frillback,Gazzi,Hirondelle,Hongrois géant,Jacobin,King,Lahore,Lynx de Pologne,Maltais,Messager,Modène,Moine,Mondain,Montauban,Nonnain,Oriental Frill,Paon,Pie,Rieur,Romain,Satinette,Schietti,Smerle belge,Starling,Strasser,Tambour,Texan,Tête noire de Schmalkalden,Tippler anglais,Trembleur,Triganino,Trompette,Turbit,Voyageur,Voyageur belge".split(","),
+  lapins:"Alaska,Américain,Angora allemand,Angora anglais,Angora français,Angora satin,Argenté bleu,Argenté clair,Argenté de Champagne,Argenté de Saint-Hubert,Arlequin japonais,Bélier allemand,Bélier anglais,Bélier de Meissen,Bélier français,Bélier nain,Bélier nain hollandais,Beveren,Blanc de Bouscat,Blanc de Hotot,Blanc de Termonde,Blanc de Vienne,Bleu de Vienne,Californien,Castor Rex,Chinchilla,Chinchilla géant,Cinnamon,Fauve de Bourgogne,Fox,Géant blanc du Bouscat,Géant d’Espagne,Géant des Flandres,Géant papillon français,Gris de Vienne,Havane,Hermine,Himalayen,Hollandais,Hotot nain,Jersey Wooly,Lièvre belge,Lilas,Lynx,Mini Lop,Mini Rex,Nain de couleur,Néo-Zélandais blanc,Néo-Zélandais noir,Néo-Zélandais rouge,Noir et feu,Normand,Orylag,Palomino,Papillon anglais,Papillon rhénan,Perlfee,Petit chinchilla,Petit gris,Polonais,Rex,Rex Dalmatien,Russe,Sallander,Satin,Silver Fox,Tête de lion,Thrianta,Thuringien,Zibeline".split(","),
+  autres:"Canard Aylesbury,Canard Barbarie,Canard Bleu de Suède,Canard Campbell,Canard Cayuga,Canard Coureur indien,Canard de Duclair,Canard de Pékin,Canard de Rouen,Canard Huppé,Canard Magpie,Canard Mulard,Canard Nantais,Canard Orpington,Canard Silver Appleyard,Canard d’appel,Caille de Californie,Caille de Chine,Caille japonaise,Caille de Virginie,Dinde blanche de Beltsville,Dinde blanche de Hollande,Dinde de Bourbon,Dinde de Bronze,Dinde de Narragansett,Dinde noire de Sologne,Dinde rouge des Ardennes,Dinde Royal Palm,Dinde ardoisée,Faisan argenté,Faisan commun,Faisan doré,Faisan de Lady Amherst,Faisan vénéré,Oie africaine,Oie de Chine,Oie d’Emden,Oie de Pilgrim,Oie de Poméranie,Oie de Sébastopol,Oie de Toulouse,Oie des Landes,Oie du Rhin,Oie romaine,Paon blanc,Paon bleu,Paon spalding,Paon vert,Pintade bleue,Pintade blanche,Pintade chamois,Pintade commune".split(",")
+  },C={poules:["Poule","poule race"],pigeons:["Pigeon","pigeon race"],lapins:["Lapin","lapin race"],autres:["Volaille",""]},
+  L=document.getElementById("catL"),Q=document.getElementById("catQ"),T=document.getElementById("catT"),CN=document.getElementById("catN"),k="poules";
+  function norm(x){return x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+  function el(t,c,x){var e=document.createElement(t);if(c){e.className=c;}if(x){e.textContent=x;}return e;}
+  [].forEach.call(T.querySelectorAll("button"),function(b){b.querySelector("small").textContent=D[b.dataset.k].length+" races";});
+  function draw(){
+    var t=norm(Q.value.trim()),items=[],g={};
+    Object.keys(D).forEach(function(c){if(!t&&c!==k){return;}D[c].forEach(function(n){if(!t||norm(n).indexOf(t)>-1){items.push({n:n,c:c});}});});
+    items.sort(function(a,b){return a.n.localeCompare(b.n,"fr");});
+    L.textContent="";
+    items.forEach(function(it){var l=norm(it.n).charAt(0).toUpperCase();if(!g[l]){g[l]=el("ul","cat-card");var w=el("div","cat-g");w.appendChild(el("h4","cat-h",l));w.appendChild(g[l]);L.appendChild(w);}
+      var li=el("li"),b=el("button"),sp=el("span","",it.n);b.type="button";b.dataset.c=it.c;b.dataset.n=it.n;b.appendChild(sp);if(t){b.appendChild(el("small","",C[it.c][0]));}li.appendChild(b);g[l].appendChild(li);});
+    CN.textContent=items.length?(t?items.length+" résultat"+(items.length>1?"s":""):"Poules, pigeons, lapins et autres volailles : choisissez une catégorie."):"Aucune race trouvée. Écrivez-nous depuis la page Aide, on l’ajoutera !";
+    if(!t){CN.textContent=k?"":"";}
+    [].forEach.call(T.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",!t&&b.dataset.k===k);});
+  }
+  Q.addEventListener("input",draw);
+  T.addEventListener("click",function(e){var b=e.target.closest("button");if(!b){return;}k=b.dataset.k;Q.value="";draw();});
+  draw();
+  /* ---- fiche Wikipédia ---- */
+  var sh=document.getElementById("sh"),pn=sh.querySelector(".sh-p"),im=document.getElementById("shI"),sK=document.getElementById("shK"),sT=document.getElementById("shT"),sE=document.getElementById("shE"),sW=document.getElementById("shW"),sG=document.getElementById("shG"),W={},last=null,cur="",bd=document.body;
+  var GEN=/^(poule|canard|oie|dinde|pintade|faisan|paon|caille|de|du|des|la|le|les|et|au)$/,ANI=/race|poule|coq|pigeon|lapin|oie|canard|dinde|pintade|faisan|paon|caille|volaille|gallinac|colomb|elevage|cuniculi|aviculture|palmipede/;
+  function toks(n){return norm(n).split(/[^a-z0-9]+/).filter(function(w){return w.length>2&&!GEN.test(w);});}
+  function trim(x){x=(x||"").replace(/\s+/g," ").trim();if(x.length<=420){return x;}var c=x.slice(0,420),i=Math.max(c.lastIndexOf(". "),c.lastIndexOf("; "));return i>140?c.slice(0,i+1):c.replace(/\s\S*$/,"")+"…";}
+  function wiki(c,n){
+    var key=c+"|"+n;if(W[key]){return W[key];}
+    var url="https://fr.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch="+encodeURIComponent((n+" "+C[c][1]).trim())+"&gsrlimit=5&prop=extracts%7Cpageimages%7Cinfo&exintro=1&explaintext=1&exsentences=4&exlimit=5&piprop=thumbnail&pithumbsize=720&inprop=url";
+    W[key]=fetch(url).then(function(r){return r.json();}).then(function(j){
+      var ps=j&&j.query&&j.query.pages?Object.keys(j.query.pages).map(function(i){return j.query.pages[i];}).sort(function(a,b){return a.index-b.index;}):[],tk=toks(n),best=null,bs=0;
+      ps.forEach(function(pg){if(!pg.extract){return;}var h=norm(pg.title+" "+pg.extract.slice(0,400));if(!ANI.test(h)){return;}
+        var f=tk.length?tk.filter(function(w){return h.indexOf(w)>-1;}).length/tk.length:0;if(tk.length&&norm(pg.title).indexOf(tk[0])>-1){f=Math.max(f,.8);}
+        if(f>=.6&&f>bs){bs=f;best=pg;}});
+      return best?{t:best.title,e:trim(best.extract),u:best.fullurl,i:best.thumbnail&&best.thumbnail.source}:null;
+    }).catch(function(){delete W[key];return null;});
+    return W[key];
+  }
+  function open(c,n,trg){
+    last=trg;cur=c+"|"+n;sK.textContent=C[c][0]+" de race";sT.textContent=n;im.hidden=true;im.removeAttribute("src");
+    sW.href="https://fr.wikipedia.org/w/index.php?search="+encodeURIComponent((n+" "+C[c][1]).trim());sW.textContent="Chercher sur Wikipédia ↗";
+    sE.textContent="";for(var i=0;i<3;i++){sE.appendChild(el("div","sh-sk"));}
+    sh.hidden=false;bd.classList.add("sh-open");requestAnimationFrame(function(){requestAnimationFrame(function(){sh.classList.add("on");});});
+    sh.querySelector(".sh-x").focus({preventScroll:true});
+    wiki(c,n).then(function(r){
+      if(sh.hidden||cur!==c+"|"+n){return;}
+      sE.textContent="";
+      if(r){sE.appendChild(el("p","",r.e));sW.href=r.u;sW.textContent="Lire « "+r.t+" » ↗";if(r.i){im.onload=function(){im.hidden=false;};im.src=r.i;}}
+      else{sE.appendChild(el("p","","Pas de fiche trouvée automatiquement pour cette race. Vous pouvez la chercher directement sur Wikipédia."));}
+    });
+  }
+  function close(){if(sh.hidden){return;}sh.classList.remove("on");bd.classList.remove("sh-open");cur="";setTimeout(function(){sh.hidden=true;pn.style.transition="";pn.style.transform="";},450);if(last&&last.focus){last.focus({preventScroll:true});}}
+  L.addEventListener("click",function(e){var b=e.target.closest("button[data-n]");if(b){open(b.dataset.c,b.dataset.n,b);}});
+  sh.addEventListener("click",function(e){if(e.target.closest("[data-x]")){close();}});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"){close();}});
+  /* glisser vers le bas pour fermer */
+  var y0=null,dy=0;
+  sG.addEventListener("pointerdown",function(e){y0=e.clientY;dy=0;sG.setPointerCapture(e.pointerId);pn.style.transition="none";});
+  sG.addEventListener("pointermove",function(e){if(y0===null){return;}dy=Math.max(0,e.clientY-y0);pn.style.transform="translateY("+dy+"px)";});
+  function up(){if(y0===null){return;}y0=null;pn.style.transition="";if(dy>90){pn.style.transform="";close();}else{pn.style.transform="";}}
+  sG.addEventListener("pointerup",up);sG.addEventListener("pointercancel",up);
 })();
 </script>
 </body>
