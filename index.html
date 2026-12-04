@@ -1299,6 +1299,10 @@ html[data-theme="light"]{--g-fill:rgba(255,255,255,.72)}
 @keyframes shk{to{background-position:-200% 0}}
 html:has(body.sh-open){overflow:hidden}
 body.sh-open .cta,body.sh-open .pal{display:none}
+
+/* bouton d'inscription : plus petit, translucide, à gauche pour laisser voir la poule */
+.cta{left:4.6rem;transform:translateY(160%);padding:.6rem 1.05rem;font-size:.85rem;background:rgba(var(--acrgb),.55);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:var(--g-bf);backdrop-filter:var(--g-bf);box-shadow:var(--g-sh)}
+.cta.on{transform:none}
 </style>
 </head>
 <body data-tone="shell"><div class="lg-amb" aria-hidden="true"><i></i><i></i><i></i></div><script>document.body.classList.add("vol-on");setTimeout(function(){if(!window.__vol)document.body.classList.remove("vol-on")},4000)</script>
@@ -2244,7 +2248,7 @@ body.sh-open .cta,body.sh-open .pal{display:none}
       TALK={t0:performance.now(),sch:sch,end:last+.3};
     }
     function overHen(e){
-      if(e.target&&e.target.closest&&e.target.closest(".hen-chat,.hen-bubble"))return false;
+      if(e.target&&e.target.closest&&e.target.closest(".hen-chat,.hen-bubble,.cb,.cta,.pal,.pal-p,.sh,.lb,.nav"))return false;
       if(document.body.classList.contains("intro")||document.body.classList.contains("vol-on")||document.body.classList.contains("gaming")||!cv.classList.contains("on"))return false;
       var rc=cv.getBoundingClientRect();
       if(e.clientX<rc.left||e.clientX>rc.right||e.clientY<rc.top||e.clientY>rc.bottom)return false;
