@@ -1,0 +1,26 @@
+{
+  "name": "Société d’Aviculture de Bischwiller",
+  "short_name": "Aviculture",
+  "description": "Association d’éleveurs de volailles, pigeons et lapins de race. Exposition de pigeons les 16 et 17 janvier 2027.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05060a",
+  "theme_color": "#05060a",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
