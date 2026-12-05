@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Aviculture"><script>if(navigator.standalone||matchMedia("(display-mode: standalone)").matches){document.documentElement.classList.add("standalone");}</script>
 <meta name="theme-color" content="#05060a">
 <link rel="canonical" href="https://aviculturebischwiller.github.io/">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Société d’Aviculture de Bischwiller">
@@ -1366,6 +1366,27 @@ body.gaming .isl,body.sh-open .isl,body.lb-open .isl,body.cb-open .isl,body.vol-
 .isl.big{top:calc(env(safe-area-inset-top,0px) + .7rem);height:8.8rem}
 .isl.big .isl-s{height:2.3rem;align-items:center;padding-bottom:0;font-size:.78rem}
 .isl-b{top:2.5rem}
+
+/* pilule : exactement sur le Dynamic Island quand le site est installé en plein écran */
+.isl-s em{font-style:normal}
+.isl-s u{text-decoration:none;opacity:.6}
+html.standalone .isl{top:calc(env(safe-area-inset-top,0px)/2 - 18.5px);width:17rem;height:37px}
+html.standalone .isl-s{display:grid;grid-template-columns:1fr 126px 1fr;align-items:center;height:37px;padding:0;font-size:.8rem}
+html.standalone .isl-s i,html.standalone .isl-s u{display:none}
+html.standalone .isl-s em{grid-column:1;justify-self:end;padding-right:.5rem}
+html.standalone .isl-s em::before{content:"";display:inline-block;width:.5rem;height:.5rem;margin-right:.4rem;border-radius:50%;background:#30d158;vertical-align:middle;animation:islp 1.6s infinite}
+html.standalone .isl-s strong{grid-column:3;justify-self:start;padding-left:.5rem}
+html.standalone .isl.big{top:calc(env(safe-area-inset-top,0px)/2 - 18.5px);width:min(21rem,calc(100vw - 1.2rem));height:calc(37px + 6.6rem);border-radius:1.9rem}
+html.standalone .isl.big .isl-s{height:37px}
+html.standalone .isl-b{top:calc(37px + .35rem)}
+html.standalone .prog{top:env(safe-area-inset-top,0px)}
+/* message d'installation (Safari iPhone) */
+.a2{position:fixed;left:.8rem;right:.8rem;bottom:calc(5.6rem + env(safe-area-inset-bottom,0px));z-index:705;max-width:30rem;margin-inline:auto;padding:1rem 1.2rem;border-radius:1.6rem;background:rgba(var(--bgrgb),.86);border:1px solid var(--g-line);-webkit-backdrop-filter:var(--g-bf);backdrop-filter:var(--g-bf);box-shadow:var(--g-sh);color:var(--fg);transform:translateY(130%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.a2.on{transform:none}
+.a2 b{display:block;margin-bottom:.3rem}
+.a2 p{margin:0 0 .8rem;font-size:.88rem;line-height:1.45;opacity:.92}
+.a2s{display:inline-block;padding:0 .35rem;border-radius:.4rem;background:rgba(var(--fgrgb),.16)}
+.a2 button{padding:.6rem 1.3rem;border:0;border-radius:99px;background:var(--ac);color:var(--acfg);font-weight:700;font-family:inherit;cursor:pointer}
 </style>
 </head>
 <body data-tone="shell"><div class="lg-amb" aria-hidden="true"><i></i><i></i><i></i></div><script>document.body.classList.add("vol-on");setTimeout(function(){if(!window.__vol)document.body.classList.remove("vol-on")},4000)</script>
@@ -1808,7 +1829,7 @@ body.gaming .isl,body.sh-open .isl,body.lb-open .isl,body.cb-open .isl,body.vol-
 
 <section id="cookies">
 <h3>Cookies et traceurs</h3>
-<p><strong>Ce site ne dépose aucun cookie de mesure d’audience ni de publicité.</strong> Seule la carte Google Maps (page Actualité) peut déposer des cookies de Google : elle n’est chargée qu’avec votre accord (bandeau ou bouton « Afficher la carte »). Vous pouvez modifier votre choix à tout moment avec « Gérer mes cookies », en bas de page. Votre choix est mémorisé 6 mois sur votre appareil (stockage local « avi-cookies »). Votre choix d’apparence (thème sombre ou clair, couleur) est aussi mémorisé sur votre appareil (« avi-theme »), sans être transmis. Votre progression à la chasse aux œufs d’or est mémorisée de la même façon (« avi-eggs »).</p>
+<p><strong>Ce site ne dépose aucun cookie de mesure d’audience ni de publicité.</strong> Seule la carte Google Maps (page Actualité) peut déposer des cookies de Google : elle n’est chargée qu’avec votre accord (bandeau ou bouton « Afficher la carte »). Vous pouvez modifier votre choix à tout moment avec « Gérer mes cookies », en bas de page. Votre choix est mémorisé 6 mois sur votre appareil (stockage local « avi-cookies »). Votre choix d’apparence (thème sombre ou clair, couleur) est aussi mémorisé sur votre appareil (« avi-theme »), sans être transmis. Votre progression à la chasse aux œufs d’or est mémorisée de la même façon (« avi-eggs »). Le petit message qui explique comment installer le site sur l’écran d’accueil se rappelle de votre « OK » de la même façon (« avi-a2hs »).</p>
 <table>
 <thead><tr><th>Élément</th><th>Rôle</th><th>Consentement</th></tr></thead>
 <tbody>
@@ -3987,7 +4008,7 @@ requestAnimationFrame(step);
   var dd=Math.ceil((Date.parse("2027-01-16T00:00:00+01:00")-Date.now())/864e5);
   if(isFinite(dd)&&Date.now()<Date.parse("2027-01-18T00:00:00+01:00")){
     var isl=el("div","isl");isl.setAttribute("role","button");isl.tabIndex=0;isl.setAttribute("aria-label","Informations sur l’exposition");
-    isl.innerHTML='<div class="isl-s"><i></i>'+(dd>0?"Expo · J-"+dd:"Expo en cours")+'</div><div class="isl-b"><p>16 et 17 janvier 2027<br>Salle Adrien Zeller, Bischwiller</p><a href="'+MAP+'" target="_blank" rel="noopener">Itinéraire</a><a class="g" href="#" id="islS">Story de l’expo</a></div>';
+    isl.innerHTML='<div class="isl-s"><i></i><em>Expo</em><u> · </u><strong>'+(dd>0?"J-"+dd:"en cours")+'</strong></div><div class="isl-b"><p>16 et 17 janvier 2027<br>Salle Adrien Zeller, Bischwiller</p><a href="'+MAP+'" target="_blank" rel="noopener">Itinéraire</a><a class="g" href="#" id="islS">Story de l’expo</a></div>';
     B.appendChild(isl);
     var show=function(){var c=B.classList;if(c.contains("vol-on")||c.contains("intro")||c.contains("xo")){setTimeout(show,800);return;}isl.classList.add("on");setTimeout(function(){isl.classList.add("big");},500);setTimeout(function(){isl.classList.remove("big");},5500);};
     setTimeout(show,3000);
@@ -4040,6 +4061,23 @@ requestAnimationFrame(step);
     };
   });
   cnt();var ec=$("eggC");if(ec){ec.onclick=function(){toast("Cherche les œufs d’or cachés dans les pages du site…");};}
+})();
+</script>
+<script>
+(function(){
+  var H=document.documentElement,B=document.body,k="avi-a2hs",seen=false;
+  if(H.classList.contains("standalone")){return;}
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  try{seen=localStorage.getItem(k)==="1";}catch(e){}
+  if(!ios||seen){return;}
+  function show(){
+    var c=B.classList;if(c.contains("cb-open")||c.contains("vol-on")||c.contains("intro")||c.contains("sh-open")){setTimeout(show,2500);return;}
+    var d=document.createElement("div");d.className="a2";d.setAttribute("role","dialog");d.setAttribute("aria-label","Installer le site");
+    d.innerHTML='<b>📲 Le site en plein écran</b><p>Touche <span class="a2s">Partager</span> en bas de Safari, puis « Sur l’écran d’accueil ». Le site s’ouvre alors comme une vraie appli, sans les barres de Safari.</p><button type="button">OK</button>';
+    B.appendChild(d);requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add("on");});});
+    d.querySelector("button").onclick=function(){try{localStorage.setItem(k,"1");}catch(e){}d.classList.remove("on");setTimeout(function(){d.remove();},500);};
+  }
+  setTimeout(show,9000);
 })();
 </script>
 </body>
