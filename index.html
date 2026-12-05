@@ -1303,6 +1303,69 @@ body.sh-open .cta,body.sh-open .pal{display:none}
 /* bouton d'inscription : plus petit, translucide, à gauche pour laisser voir la poule */
 .cta{left:4.6rem;transform:translateY(160%);padding:.6rem 1.05rem;font-size:.85rem;background:rgba(var(--acrgb),.55);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:var(--g-bf);backdrop-filter:var(--g-bf);box-shadow:var(--g-sh)}
 .cta.on{transform:none}
+
+/* ciel, fond liquide */
+.lg-amb{background:linear-gradient(180deg,var(--sk1,#05060a),var(--sk2,#0b1226) 50%,var(--sk3,#150d28))}
+html[data-theme="light"] .lg-amb{background:linear-gradient(180deg,var(--sl1,#f7f7fa),var(--sl2,#e8eefa) 55%,var(--sl3,#f4eafa))}
+.sky-orb{position:fixed;left:50%;top:40%;width:8rem;height:8rem;border-radius:50%;z-index:-1;pointer-events:none;transform:translate(-50%,-50%);transition:left 2s,top 2s,background 2s}
+#liq{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;filter:blur(8px)}
+/* pilule façon Dynamic Island */
+.isl{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 4.9rem);z-index:620;transform:translateX(-50%) scale(.6);opacity:0;pointer-events:none;background:#000;color:#fff;border-radius:99px;overflow:hidden;width:10rem;height:2.2rem;box-shadow:0 .8rem 2rem -.6rem rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.14);transition:width .55s cubic-bezier(.34,1.3,.64,1),height .55s cubic-bezier(.34,1.3,.64,1),border-radius .55s,transform .5s cubic-bezier(.34,1.3,.64,1),opacity .3s;cursor:pointer}
+.isl.on{transform:translateX(-50%);opacity:1;pointer-events:auto}
+.isl.big{width:min(21rem,calc(100vw - 1.6rem));height:8.4rem;border-radius:1.8rem}
+.isl-s{display:flex;align-items:center;justify-content:center;gap:.5rem;height:2.2rem;font-size:.78rem;font-weight:700;white-space:nowrap}
+.isl-s i{width:.55rem;height:.55rem;border-radius:50%;background:#30d158;animation:islp 1.6s infinite}
+@keyframes islp{50%{opacity:.35}}
+.isl-b{position:absolute;left:0;right:0;top:2.2rem;padding:0 1.1rem;opacity:0;transition:opacity .2s}
+.isl.big .isl-b{opacity:1;transition:opacity .3s .2s}
+.isl-b p{margin:.1rem 0 .7rem;font-size:.85rem;opacity:.85;line-height:1.35}
+.isl-b a{display:inline-block;margin-right:.4rem;padding:.45rem .9rem;border-radius:99px;background:var(--ac);color:var(--acfg);font-weight:700;font-size:.8rem;text-decoration:none}
+.isl-b a.g{background:rgba(255,255,255,.16);color:#fff}
+body.gaming .isl,body.sh-open .isl,body.lb-open .isl,body.cb-open .isl,body.vol-on .isl,body.intro .isl,body.xo .isl{display:none}
+/* stories */
+.st-ring{display:flex;align-items:center;gap:.8rem;margin:0 0 1rem;background:none;border:0;color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
+.st-ring span{display:block;width:3.6rem;height:3.6rem;border-radius:50%;padding:3px;background:conic-gradient(var(--ac),#bf5af2,#ff375f,#ff9f0a,var(--ac))}
+.st-ring img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid rgb(var(--bgrgb))}
+.stv{position:fixed;inset:0;z-index:890;background:#000;color:#fff;opacity:0;transition:opacity .3s}
+.stv.on{opacity:1}
+.stv-box{position:absolute;inset:0;touch-action:none}
+.stv-sl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:2rem 1.4rem calc(4rem + env(safe-area-inset-bottom,0px));background-size:cover;background-position:center;animation:stIn .5s ease both}
+@keyframes stIn{from{opacity:0;transform:scale(1.04)}}
+.stv-sl::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.72))}
+.stv-sl>*{position:relative}
+.stv-sl h3{font-size:clamp(2.2rem,10vw,3.6rem);line-height:1;margin:0 0 .6rem;letter-spacing:-.03em}
+.stv-sl p{margin:0 0 1.1rem;font-size:1.1rem;opacity:.94;max-width:26rem}
+.stv-sl a{display:inline-block;padding:.75rem 1.3rem;border-radius:99px;background:#fff;color:#000;font-weight:700;text-decoration:none}
+.stv-bar{position:absolute;top:0;left:0;right:0;display:flex;gap:.3rem;padding:calc(.7rem + env(safe-area-inset-top,0px)) .8rem .5rem;z-index:2;pointer-events:none}
+.stv-bar i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.stv-bar b{display:block;height:100%;width:0;background:#fff}
+.stv-x{position:absolute;top:calc(1.5rem + env(safe-area-inset-top,0px));right:.9rem;z-index:3;width:2.4rem;height:2.4rem;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;cursor:pointer}
+/* pile de cartes */
+.swp{margin-top:2rem}
+.swp h3{font-size:1.6rem;margin:0 0 .3rem}
+.swp-s{position:relative;height:26rem;margin:1.2rem auto;max-width:21rem}
+.swp-c{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;border-radius:1.8rem;overflow:hidden;background:rgba(var(--bgrgb),.82);border:1px solid var(--g-line);box-shadow:var(--g-sh);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.swp-c img{flex:1;min-height:0;width:100%;object-fit:cover;pointer-events:none;animation:shIn .5s ease both}
+.swp-b{padding:1rem 1.2rem 1.2rem}
+.swp-b small{color:var(--ac);font-weight:700;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.swp-b h4{margin:.15rem 0 .4rem;font-size:1.5rem;line-height:1.1}
+.swp-b p{margin:0;font-size:.88rem;line-height:1.45;opacity:.88;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.swp-n{display:block;margin:0 auto;padding:.7rem 1.4rem;border-radius:99px;border:1px solid var(--g-line);background:var(--g-fill);color:var(--fg);font-weight:700;font-family:inherit;cursor:pointer}
+/* œufs d'or */
+.egg{position:absolute;z-index:5;width:2.2rem;height:2.2rem;padding:0;border:0;background:none;font-size:1.5rem;cursor:pointer;opacity:.5;filter:sepia(1) saturate(5) hue-rotate(-12deg) drop-shadow(0 0 6px #ffd60a);transition:opacity .3s,scale .3s}
+.egg:hover,.egg:focus-visible{opacity:1;scale:1.2}
+.egg.pop{animation:eggp .5s ease forwards}
+@keyframes eggp{to{transform:translateY(-3rem) scale(2);opacity:0}}
+.toast{position:fixed;left:50%;bottom:calc(5.2rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,1rem);opacity:0;z-index:700;padding:.7rem 1.2rem;border-radius:99px;background:rgba(var(--bgrgb),.88);color:var(--fg);border:1px solid var(--g-line);-webkit-backdrop-filter:var(--g-bf);backdrop-filter:var(--g-bf);font-weight:700;font-size:.9rem;white-space:nowrap;transition:opacity .3s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.eggc{opacity:.75;cursor:pointer;font-size:.85rem;margin-left:.8rem}
+
+/* pilule : elle dépasse du haut de l'écran, et descend quand on la touche */
+.isl{top:-1.1rem;height:2.5rem;transition:width .55s cubic-bezier(.34,1.3,.64,1),height .55s cubic-bezier(.34,1.3,.64,1),top .55s cubic-bezier(.34,1.3,.64,1),border-radius .55s,transform .5s cubic-bezier(.34,1.3,.64,1),opacity .3s}
+.isl-s{box-sizing:border-box;height:2.5rem;align-items:flex-end;padding-bottom:.32rem;font-size:.72rem}
+.isl.big{top:calc(env(safe-area-inset-top,0px) + .7rem);height:8.8rem}
+.isl.big .isl-s{height:2.3rem;align-items:center;padding-bottom:0;font-size:.78rem}
+.isl-b{top:2.5rem}
 </style>
 </head>
 <body data-tone="shell"><div class="lg-amb" aria-hidden="true"><i></i><i></i><i></i></div><script>document.body.classList.add("vol-on");setTimeout(function(){if(!window.__vol)document.body.classList.remove("vol-on")},4000)</script>
@@ -1533,7 +1596,7 @@ body.sh-open .cta,body.sh-open .pal{display:none}
         <p class="news-sub rv" style="--d:.25">Les nouvelles de la Société d’Aviculture de Bischwiller et environs.</p>
       </div>
     </section>
-<section class="xs-st" data-tone="shell"><div class="wrap"><div class="stats"><div class="stat"><b data-n="age">118</b><span>ans d’histoire</span><small>depuis 1908</small></div><div class="stat"><b data-n="3">3</b><span>familles d’animaux</span><small>volailles, pigeons, lapins</small></div><div class="stat"><b data-n="days">0</b><span>jours avant l’expo</span><small>16 et 17 janvier 2027</small></div></div></div></section>
+<section class="xs-st" data-tone="shell"><div class="wrap"><button type="button" class="st-ring" id="stOpen" aria-label="Voir la story de l’exposition"><span><img data-gfrom=".hero-bg img" alt=""></span>Story de l’expo 2027</button><div class="stats"><div class="stat"><b data-n="age">118</b><span>ans d’histoire</span><small>depuis 1908</small></div><div class="stat"><b data-n="3">3</b><span>familles d’animaux</span><small>volailles, pigeons, lapins</small></div><div class="stat"><b data-n="days">0</b><span>jours avant l’expo</span><small>16 et 17 janvier 2027</small></div></div></div></section>
 
 
     <section class="nw-feat" data-tone="yolk">
@@ -1745,7 +1808,7 @@ body.sh-open .cta,body.sh-open .pal{display:none}
 
 <section id="cookies">
 <h3>Cookies et traceurs</h3>
-<p><strong>Ce site ne dépose aucun cookie de mesure d’audience ni de publicité.</strong> Seule la carte Google Maps (page Actualité) peut déposer des cookies de Google : elle n’est chargée qu’avec votre accord (bandeau ou bouton « Afficher la carte »). Vous pouvez modifier votre choix à tout moment avec « Gérer mes cookies », en bas de page. Votre choix est mémorisé 6 mois sur votre appareil (stockage local « avi-cookies »). Votre choix d’apparence (thème sombre ou clair, couleur) est aussi mémorisé sur votre appareil (« avi-theme »), sans être transmis.</p>
+<p><strong>Ce site ne dépose aucun cookie de mesure d’audience ni de publicité.</strong> Seule la carte Google Maps (page Actualité) peut déposer des cookies de Google : elle n’est chargée qu’avec votre accord (bandeau ou bouton « Afficher la carte »). Vous pouvez modifier votre choix à tout moment avec « Gérer mes cookies », en bas de page. Votre choix est mémorisé 6 mois sur votre appareil (stockage local « avi-cookies »). Votre choix d’apparence (thème sombre ou clair, couleur) est aussi mémorisé sur votre appareil (« avi-theme »), sans être transmis. Votre progression à la chasse aux œufs d’or est mémorisée de la même façon (« avi-eggs »).</p>
 <table>
 <thead><tr><th>Élément</th><th>Rôle</th><th>Consentement</th></tr></thead>
 <tbody>
@@ -1774,8 +1837,9 @@ body.sh-open .cta,body.sh-open .pal{display:none}
 </div></section>
 </div>
   <div id="v-faq" hidden><section data-tone="sage" style="padding-top:clamp(7rem,14vw,10rem)"><div class="wrap"><a class="back" href="#aide">Retour à l’aide</a><h2>Questions fréquentes</h2><p class="sub">Les réponses aux questions qu’on nous pose le plus souvent. Pas trouvé la vôtre ? <a href="#aide">Écrivez-nous</a>, ou découvrez <a href="#races">les races</a>.</p><div class="faq"><details><summary>Quand et où a lieu la prochaine exposition ?</summary><p>Exposition de pigeons les samedi 16 et dimanche 17 janvier 2027, salle Adrien Zeller, 10 rue des Casernes à Bischwiller. Les horaires seront publiés sur le site dès qu’ils sont confirmés.</p></details><details><summary>Peut-on venir voir l’exposition sans être éleveur ?</summary><p>Oui : les éleveurs y présentent leurs plus beaux animaux au public et à un jury. Venez découvrir les races et discuter avec les passionnés.</p></details><details><summary>Comment inscrire mes animaux ?</summary><p>Avec la page « S’inscrire ». Les inscriptions ouvrent avant chaque exposition ; elles sont fermées pour le moment. Pour toute question, appelez le président, Michel Hattermann, au 06 89 08 77 07.</p></details><details><summary>Qui sommes-nous ?</summary><p>Une association de droit local d’Alsace-Moselle, fondée en 1908, qui réunit des éleveurs amateurs de volailles, de pigeons et de lapins de race, et qui protège aussi les oiseaux.</p></details><details><summary>J’ai une question sur mes poules, pigeons ou lapins.</summary><p>Demandez à la Poule savante du site, ou écrivez-nous avec le formulaire de la page Aide : un éleveur de l’association vous répondra.</p></details><details><summary>Vous cherchez de vieilles photos du club ?</summary><p>Oui ! Vieilles photos, souvenirs, diplômes : écrivez-nous depuis la page Aide, ils compléteront l’histoire de la société.</p></details><details><summary>Comment rester au courant ?</summary><p>Rejoignez le <a href="https://www.facebook.com/share/g/18Lyp25KPT/?mibextid=wwXIfr" target="_blank" rel="noopener">groupe Facebook</a> de la société, ou revenez sur la page Actualité.</p></details><details><summary>Que devient mon message ou mon inscription ?</summary><p>Vos informations ne servent qu’à répondre à votre demande ou organiser l’exposition. Détails dans la <a href="#confidentialite">politique de confidentialité</a>.</p></details></div></div></section></div>
-<div id="v-races" hidden><section data-tone="sage" style="padding-top:clamp(7rem,14vw,10rem)"><div class="wrap"><a class="back" href="#aide">Retour à l’aide</a><h2>Les races</h2><p class="sub">Quelques exemples parmi les volailles, pigeons et lapins que nos éleveurs présentent. Venez en découvrir beaucoup d’autres à l’exposition !</p><div class="races"><article class="race"><h3>🐓 Les poules</h3><p>Du poulailler de fond de cour aux grandes races de concours.</p><ul><li><b>Marans</b> : connue pour ses œufs bruns très foncés.</li><li><b>Brahma</b> : grande poule calme, aux pattes emplumées.</li><li><b>Wyandotte</b> : robuste, souvent à plumage bordé de contraste.</li></ul></article><article class="race"><h3>🕊️ Les pigeons</h3><p>Des centaines de races, élevées pour leur forme, leur couleur ou leur vol.</p><ul><li><b>Paon</b> : la queue relevée en éventail.</li><li><b>Boulant</b> : gonfle son jabot pour parader.</li><li><b>Voyageur</b> : célèbre pour retrouver son pigeonnier de très loin.</li></ul></article><article class="race"><h3>🐇 Les lapins</h3><p>Des géants aux petits formats, tous élevés avec soin.</p><ul><li><b>Bélier</b> : longues oreilles tombantes.</li><li><b>Géant des Flandres</b> : l’un des plus grands lapins domestiques.</li><li><b>Nain de couleurs</b> : petit lapin compact aux robes variées.</li></ul></article></div><div class="cat"><h3>Catalogue des races</h3><p class="sub">Touchez une race pour voir sa fiche : un résumé et une photo venus de Wikipédia.</p><input class="cat-q" id="catQ" type="search" placeholder="Chercher une race dans toutes les catégories…" aria-label="Chercher une race" autocomplete="off"><div class="cat-tiles" id="catT"><button type="button" data-k="poules" aria-pressed="false"><i>🐓</i><b>Poules</b><small></small></button><button type="button" data-k="pigeons" aria-pressed="false"><i>🕊️</i><b>Pigeons</b><small></small></button><button type="button" data-k="lapins" aria-pressed="false"><i>🐇</i><b>Lapins</b><small></small></button><button type="button" data-k="autres" aria-pressed="false"><i>🦆</i><b>Autres volailles</b><small></small></button></div><p class="cat-n" id="catN" aria-live="polite"></p><div id="catL"></div></div><a class="xlink" href="#faq">Questions fréquentes →</a></div></section></div>
-<footer><div class="wrap">© Société d’Aviculture de Bischwiller<nav class="legal-links" aria-label="Informations légales"><a href="#mentions">Mentions légales</a><a href="#confidentialite">Confidentialité</a><a href="#faq">Questions fréquentes</a><a href="#races">Les races</a><a href="#cookies">Cookies</a><a href="#" id="cbManage">Gérer mes cookies</a><a href="#cgu">Conditions d’utilisation</a><a href="licencies.html">Espace licenciés</a></nav></div></footer>
+<div id="v-races" hidden><section data-tone="sage" style="padding-top:clamp(7rem,14vw,10rem)"><div class="wrap"><a class="back" href="#aide">Retour à l’aide</a><h2>Les races</h2><p class="sub">Quelques exemples parmi les volailles, pigeons et lapins que nos éleveurs présentent. Venez en découvrir beaucoup d’autres à l’exposition !</p><div class="races"><article class="race"><h3>🐓 Les poules</h3><p>Du poulailler de fond de cour aux grandes races de concours.</p><ul><li><b>Marans</b> : connue pour ses œufs bruns très foncés.</li><li><b>Brahma</b> : grande poule calme, aux pattes emplumées.</li><li><b>Wyandotte</b> : robuste, souvent à plumage bordé de contraste.</li></ul></article><article class="race"><h3>🕊️ Les pigeons</h3><p>Des centaines de races, élevées pour leur forme, leur couleur ou leur vol.</p><ul><li><b>Paon</b> : la queue relevée en éventail.</li><li><b>Boulant</b> : gonfle son jabot pour parader.</li><li><b>Voyageur</b> : célèbre pour retrouver son pigeonnier de très loin.</li></ul></article><article class="race"><h3>🐇 Les lapins</h3><p>Des géants aux petits formats, tous élevés avec soin.</p><ul><li><b>Bélier</b> : longues oreilles tombantes.</li><li><b>Géant des Flandres</b> : l’un des plus grands lapins domestiques.</li><li><b>Nain de couleurs</b> : petit lapin compact aux robes variées.</li></ul></article></div><div class="swp"><h3>Découvrir au hasard</h3><p class="sub">Faites glisser les cartes pour découvrir une race.</p><div class="swp-s" id="swpS"></div><button type="button" class="swp-n" id="swpN">Race suivante ↻</button></div>
+<div class="cat"><h3>Catalogue des races</h3><p class="sub">Touchez une race pour voir sa fiche : un résumé et une photo venus de Wikipédia.</p><input class="cat-q" id="catQ" type="search" placeholder="Chercher une race dans toutes les catégories…" aria-label="Chercher une race" autocomplete="off"><div class="cat-tiles" id="catT"><button type="button" data-k="poules" aria-pressed="false"><i>🐓</i><b>Poules</b><small></small></button><button type="button" data-k="pigeons" aria-pressed="false"><i>🕊️</i><b>Pigeons</b><small></small></button><button type="button" data-k="lapins" aria-pressed="false"><i>🐇</i><b>Lapins</b><small></small></button><button type="button" data-k="autres" aria-pressed="false"><i>🦆</i><b>Autres volailles</b><small></small></button></div><p class="cat-n" id="catN" aria-live="polite"></p><div id="catL"></div></div><a class="xlink" href="#faq">Questions fréquentes →</a></div></section></div>
+<footer><div class="wrap">© Société d’Aviculture de Bischwiller<nav class="legal-links" aria-label="Informations légales"><a href="#mentions">Mentions légales</a><a href="#confidentialite">Confidentialité</a><a href="#faq">Questions fréquentes</a><a href="#races">Les races</a><a href="#cookies">Cookies</a><a href="#" id="cbManage">Gérer mes cookies</a><span class="eggc" id="eggC" role="button" tabindex="0"></span><a href="#cgu">Conditions d’utilisation</a><a href="licencies.html">Espace licenciés</a></nav></div></footer>
 </main>
 <div class="sh" id="sh" hidden role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sh-bg" data-x></div><div class="sh-p"><div class="sh-grab" id="shG"><i></i></div><button type="button" class="sh-x" data-x aria-label="Fermer">✕</button><img class="sh-img" id="shI" alt="" hidden><div class="sh-b"><small id="shK"></small><h3 id="shT"></h3><div id="shE"></div><a class="sh-go" id="shW" target="_blank" rel="noopener">Lire sur Wikipédia ↗</a><p class="sh-cr">Texte et photo : Wikipédia, sous licence libre. Auteurs et licence sur la page de l’article.</p></div></div></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
@@ -3754,7 +3818,7 @@ requestAnimationFrame(step);
       P.forEach(function(p){p.vy+=.32;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.globalAlpha=Math.max(0,1-Math.max(0,k-.6)/.4);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});
       if(k<1){requestAnimationFrame(f);}else{c.remove();}})(t0);
   }
-  document.addEventListener("submit",function(e){var f=document.getElementById("f-inscription");if(e.target===f&&!f.hidden){confetti();}});
+  window.aviConfetti=confetti;document.addEventListener("submit",function(e){var f=document.getElementById("f-inscription");if(e.target===f&&!f.hidden){confetti();}});
   /* petite vibration aux boutons (Android, et iPhone récents) */
   var hl=document.createElement("label");hl.setAttribute("aria-hidden","true");hl.style.cssText="position:fixed;left:-9999px;top:0;opacity:0;pointer-events:none";hl.innerHTML='<input type="checkbox" switch tabindex="-1">';b.appendChild(hl);
   document.addEventListener("click",function(e){
@@ -3776,7 +3840,7 @@ requestAnimationFrame(step);
   L=document.getElementById("catL"),Q=document.getElementById("catQ"),T=document.getElementById("catT"),CN=document.getElementById("catN"),k="poules";
   function norm(x){return x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
   function el(t,c,x){var e=document.createElement(t);if(c){e.className=c;}if(x){e.textContent=x;}return e;}
-  [].forEach.call(T.querySelectorAll("button"),function(b){b.querySelector("small").textContent=D[b.dataset.k].length+" races";});
+  window.aviRaces=D;window.aviWiki=wiki;[].forEach.call(T.querySelectorAll("button"),function(b){b.querySelector("small").textContent=D[b.dataset.k].length+" races";});
   function draw(){
     var t=norm(Q.value.trim()),items=[],g={};
     Object.keys(D).forEach(function(c){if(!t&&c!==k){return;}D[c].forEach(function(n){if(!t||norm(n).indexOf(t)>-1){items.push({n:n,c:c});}});});
@@ -3831,6 +3895,151 @@ requestAnimationFrame(step);
   sG.addEventListener("pointermove",function(e){if(y0===null){return;}dy=Math.max(0,e.clientY-y0);pn.style.transform="translateY("+dy+"px)";});
   function up(){if(y0===null){return;}y0=null;pn.style.transition="";if(dy>90){pn.style.transform="";close();}else{pn.style.transform="";}}
   sG.addEventListener("pointerup",up);sG.addEventListener("pointercancel",up);
+})();
+</script>
+<script>
+(function(){
+  var H=document.documentElement,B=document.body,reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function $(i){return document.getElementById(i);}
+  function el(t,c,x){var e=document.createElement(t);if(c){e.className=c;}if(x){e.textContent=x;}return e;}
+  var MAP="https://www.google.com/maps/search/?api=1&query=Salle+Adrien+Zeller+Bischwiller";
+  /* ---- ciel et soleil / lune selon l'heure ---- */
+  var orb=el("div","sky-orb");orb.id="orb";B.appendChild(orb);
+  function sky(){
+    var d=new Date(),h=d.getHours()+d.getMinutes()/60;if(!isFinite(h)){return;}
+    var ph=(h<5||h>=20.5)?0:(h<8?1:(h<17?2:3)),
+    S=[["#03040a","#0a1030","#1a1040","#e4e8f5","#cdd4ea","#e8e4f4"],["#12122e","#4a2f6e","#c46a6a","#fff1ea","#ffd6c9","#f4e6ff"],["#0b1e4a","#1d4f9a","#4aa3e8","#eaf4ff","#cfe6ff","#f3f8ff"],["#14122e","#5a2a6a","#d9633f","#ffe9dc","#ffc9b0","#e8d6ff"]][ph];
+    ["--sk1","--sk2","--sk3","--sl1","--sl2","--sl3"].forEach(function(n,i){H.style.setProperty(n,S[i]);});
+    var day=h>=6&&h<19,p=day?(h-6)/13:((h<6?h+24:h)-19)/11;p=Math.max(0,Math.min(1,p));
+    orb.style.left=(10+p*80)+"vw";orb.style.top=(62-Math.sin(p*Math.PI)*48)+"vh";
+    orb.style.background=day?"radial-gradient(circle,#fff6c8 0,#ffd34d 32%,rgba(255,190,60,0) 70%)":"radial-gradient(circle,#fff 0,#dfe6ff 30%,rgba(200,215,255,0) 70%)";
+    orb.style.opacity=day?".85":".75";
+  }
+  sky();setInterval(sky,600000);
+  /* ---- fond liquide qui suit le doigt ---- */
+  var cv=el("canvas");cv.id="liq";cv.setAttribute("aria-hidden","true");B.appendChild(cv);
+  var cx=cv.getContext("2d"),W=1,HH=1,px=.5,py=.5,rip=[],fr=0,rgb="10,132,255";
+  function rs(){W=cv.width=Math.ceil(innerWidth/3);HH=cv.height=Math.ceil(innerHeight/3);}rs();addEventListener("resize",rs);
+  var bl=[0,1,2,3,4,5].map(function(i){return{x:Math.random()*W,y:Math.random()*HH,vx:0,vy:0,r:(.28+Math.random()*.18)*Math.max(W,HH)};});
+  function mv(e){px=e.clientX/innerWidth;py=e.clientY/innerHeight;}
+  addEventListener("pointermove",mv,{passive:true});
+  addEventListener("pointerdown",function(e){mv(e);rip.push({x:px*W,y:py*HH,r:4,a:.7});},{passive:true});
+  function tick(){
+    if(!document.hidden){
+      fr++;if(fr%40===1){rgb=getComputedStyle(H).getPropertyValue("--acrgb").trim()||rgb;}
+      var light=H.getAttribute("data-theme")==="light",cols=[rgb,"94,92,230","100,210,255","191,90,242",rgb,"255,55,95"];
+      cx.globalCompositeOperation="source-over";cx.clearRect(0,0,W,HH);cx.globalCompositeOperation=light?"source-over":"lighter";
+      bl.forEach(function(b,i){
+        var k=i<2?.0016:.0003;
+        b.vx+=(px*W-b.x)*k+(Math.random()-.5)*.08;b.vy+=(py*HH-b.y)*k+(Math.random()-.5)*.08;b.vx*=.97;b.vy*=.97;b.x+=b.vx;b.y+=b.vy;
+        if(b.x<0||b.x>W){b.vx*=-1;}if(b.y<0||b.y>HH){b.vy*=-1;}
+        var g=cx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);g.addColorStop(0,"rgba("+cols[i]+","+(light?.32:.42)+")");g.addColorStop(1,"rgba("+cols[i]+",0)");cx.fillStyle=g;cx.fillRect(0,0,W,HH);
+      });
+      cx.globalCompositeOperation="source-over";
+      rip=rip.filter(function(r){r.r+=1.6;r.a-=.014;if(r.a<=0){return false;}cx.strokeStyle="rgba(255,255,255,"+r.a+")";cx.lineWidth=1.5;cx.beginPath();cx.arc(r.x,r.y,r.r,0,6.283);cx.stroke();return true;});
+    }
+    if(!reduce){requestAnimationFrame(tick);}
+  }
+  tick();
+  /* ---- stories ---- */
+  var SL=[{p:".hero-bg img",t:"Bienvenue à l’exposition",s:"Volailles, pigeons et lapins de race."},
+    {g:"linear-gradient(160deg,#0a84ff,#5e5ce6 60%,#bf5af2)",t:"16 & 17 janvier 2027",s:"Exposition de pigeons à Bischwiller."},
+    {p:"#hxPhoto",t:"Des éleveurs passionnés",s:"Ils présentent leurs plus beaux animaux au public et à un jury."},
+    {g:"linear-gradient(160deg,#ff9f0a,#ff375f 70%,#bf5af2)",t:"Salle Adrien Zeller",s:"10 rue des Casernes, Bischwiller.",a:["Itinéraire",MAP]},
+    {g:"linear-gradient(160deg,#30d158,#0a84ff)",t:"À très vite !",s:"Découvrez les races en attendant.",a:["Voir les races","#races"]}];
+  var sv=null,si=0,t0=0,paused=false,pa=0,raf=0,box=null,DUR=5000;
+  function go(n){
+    if(!sv){return;}if(n<0){n=0;}if(n>=SL.length){closeSt();return;}
+    si=n;var s=SL[n],sl=el("div","stv-sl"),im=s.p&&document.querySelector(s.p);
+    sl.style.backgroundImage=(im&&im.src)?'url("'+im.src+'")':s.g||SL[1].g;
+    sl.appendChild(el("h3","",s.t));sl.appendChild(el("p","",s.s));
+    if(s.a){var a=el("a","",s.a[0]+" →");a.href=s.a[1];if(s.a[1].charAt(0)!=="#"){a.target="_blank";a.rel="noopener";}sl.appendChild(a);}
+    box.textContent="";box.appendChild(sl);
+    [].forEach.call(sv.querySelectorAll(".stv-bar b"),function(b,i){b.style.width=i<n?"100%":"0";});
+    t0=performance.now();paused=false;
+  }
+  function loop(){
+    if(!sv){return;}
+    if(!paused){var p=(performance.now()-t0)/DUR,b=sv.querySelectorAll(".stv-bar b")[si];if(b){b.style.width=Math.min(100,p*100)+"%";}if(p>=1){go(si+1);}}
+    raf=requestAnimationFrame(loop);
+  }
+  function openSt(){
+    if(sv){return;}
+    sv=el("div","stv");sv.setAttribute("role","dialog");sv.setAttribute("aria-modal","true");sv.setAttribute("aria-label","Story de l’exposition");
+    var bar=el("div","stv-bar");SL.forEach(function(){var i=el("i");i.appendChild(el("b"));bar.appendChild(i);});
+    var x=el("button","stv-x","✕");x.type="button";x.setAttribute("aria-label","Fermer");x.onclick=closeSt;
+    box=el("div","stv-box");sv.appendChild(box);sv.appendChild(bar);sv.appendChild(x);B.appendChild(sv);B.classList.add("sh-open");
+    var d0=null,m0=0,y0=0,x0=0;
+    box.addEventListener("pointerdown",function(e){d0=performance.now();x0=e.clientX;y0=e.clientY;paused=true;pa=performance.now();});
+    box.addEventListener("pointerup",function(e){
+      if(d0===null){return;}var dt=performance.now()-d0,dy=e.clientY-y0,dx=Math.abs(e.clientX-x0);d0=null;t0+=performance.now()-pa;paused=false;
+      if(dy>120){closeSt();return;}if(e.target.closest("a")){return;}
+      if(dt<300&&dx<12&&dy<12){go(e.clientX<innerWidth*.35?si-1:si+1);}
+    });
+    box.addEventListener("pointercancel",function(){d0=null;t0+=performance.now()-pa;paused=false;});
+    sv.addEventListener("click",function(e){if(e.target.closest("a")){closeSt();}});
+    requestAnimationFrame(function(){sv.classList.add("on");});go(0);loop();
+  }
+  function closeSt(){if(!sv){return;}var v=sv;sv=null;cancelAnimationFrame(raf);v.classList.remove("on");B.classList.remove("sh-open");setTimeout(function(){v.remove();},300);}
+  var so=$("stOpen");if(so){so.onclick=openSt;}
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeSt();}});
+  /* ---- pilule façon Dynamic Island ---- */
+  var dd=Math.ceil((Date.parse("2027-01-16T00:00:00+01:00")-Date.now())/864e5);
+  if(isFinite(dd)&&Date.now()<Date.parse("2027-01-18T00:00:00+01:00")){
+    var isl=el("div","isl");isl.setAttribute("role","button");isl.tabIndex=0;isl.setAttribute("aria-label","Informations sur l’exposition");
+    isl.innerHTML='<div class="isl-s"><i></i>'+(dd>0?"Expo · J-"+dd:"Expo en cours")+'</div><div class="isl-b"><p>16 et 17 janvier 2027<br>Salle Adrien Zeller, Bischwiller</p><a href="'+MAP+'" target="_blank" rel="noopener">Itinéraire</a><a class="g" href="#" id="islS">Story de l’expo</a></div>';
+    B.appendChild(isl);
+    var show=function(){var c=B.classList;if(c.contains("vol-on")||c.contains("intro")||c.contains("xo")){setTimeout(show,800);return;}isl.classList.add("on");setTimeout(function(){isl.classList.add("big");},500);setTimeout(function(){isl.classList.remove("big");},5500);};
+    setTimeout(show,3000);
+    isl.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a.id==="islS"){e.preventDefault();isl.classList.remove("big");openSt();return;}if(!a){isl.classList.toggle("big");}});
+    isl.addEventListener("keydown",function(e){if(e.key==="Enter"){isl.classList.toggle("big");}});
+    document.addEventListener("pointerdown",function(e){if(!isl.contains(e.target)){isl.classList.remove("big");}});
+  }
+  /* ---- pile de cartes à swiper ---- */
+  var stk=$("swpS");
+  if(stk&&window.aviRaces&&window.aviWiki){
+    var D=window.aviRaces,IT=[],KD={poules:"Poule",pigeons:"Pigeon",lapins:"Lapin",autres:"Volaille"},ix=0;
+    Object.keys(D).forEach(function(c){D[c].forEach(function(n){IT.push({c:c,n:n});});});
+    for(var i=IT.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=IT[i];IT[i]=IT[j];IT[j]=t;}
+    var fill=function(card,it){
+      var im=el("img"),b=el("div","swp-b"),p=el("p","","…");im.alt="";im.hidden=true;b.appendChild(el("small","",KD[it.c]));b.appendChild(el("h4","",it.n));b.appendChild(p);card.appendChild(im);card.appendChild(b);
+      window.aviWiki(it.c,it.n).then(function(r){
+        if(!card.isConnected){return;}
+        if(r){var s=r.e.split(". ")[0];p.textContent=/[.…]$/.test(s)?s:s+".";if(r.i){im.onload=function(){im.hidden=false;};im.src=r.i;}}
+        else{p.textContent="Pas de fiche trouvée. Glissez pour découvrir une autre race.";}
+      });
+    };
+    var drag=function(c){
+      var x0=null,dx=0;
+      c.addEventListener("pointerdown",function(e){x0=e.clientX;dx=0;c.setPointerCapture(e.pointerId);c.style.transition="none";});
+      c.addEventListener("pointermove",function(e){if(x0===null){return;}dx=e.clientX-x0;c.style.transform="translateX("+dx+"px) rotate("+dx/18+"deg)";});
+      var up=function(){
+        if(x0===null){return;}x0=null;c.style.transition="transform .35s cubic-bezier(.2,.8,.2,1)";
+        if(Math.abs(dx)>90){c.style.transform="translateX("+(dx>0?130:-130)+"vw) rotate("+(dx>0?25:-25)+"deg)";setTimeout(function(){ix=(ix+1)%IT.length;render();},300);}else{c.style.transform="";}
+      };
+      c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+    };
+    var render=function(){
+      stk.textContent="";
+      for(var k=2;k>=0;k--){var c=el("div","swp-c");c.style.transform="translateY("+k*.9+"rem) scale("+(1-k*.05)+")";c.style.zIndex=3-k;fill(c,IT[(ix+k)%IT.length]);stk.appendChild(c);if(k===0){drag(c);}}
+    };
+    render();$("swpN").onclick=function(){ix=(ix+1)%IT.length;render();};
+  }
+  /* ---- chasse aux œufs d'or ---- */
+  var EG=[["v-faq","40%","86%"],["v-races","66%","3%"],["v-actualite","74%","88%"],["v-aide","38%","4%"]],got=[];
+  try{got=JSON.parse(localStorage.getItem("avi-eggs"))||[];}catch(e){}
+  function toast(m){var t=el("div","toast",m);B.appendChild(t);requestAnimationFrame(function(){t.classList.add("on");});setTimeout(function(){t.classList.remove("on");setTimeout(function(){t.remove();},400);},2800);}
+  function cnt(){var c=$("eggC");if(c){c.textContent="🥚 "+got.length+"/"+EG.length+" œufs d’or";}}
+  EG.forEach(function(g){
+    var v=$(g[0]);if(!v||got.indexOf(g[0])>-1){return;}
+    v.style.position="relative";var b=el("button","egg","🥚");b.type="button";b.setAttribute("aria-label","Œuf d’or caché");b.style.top=g[1];b.style.left=g[2];v.appendChild(b);
+    b.onclick=function(){
+      got.push(g[0]);try{localStorage.setItem("avi-eggs",JSON.stringify(got));}catch(e){}
+      b.classList.add("pop");setTimeout(function(){b.remove();},500);cnt();
+      if(got.length===EG.length){toast("🏆 Bravo, tu les as tous trouvés !");if(window.aviConfetti){window.aviConfetti();}}else{toast("🥚 Œuf d’or "+got.length+"/"+EG.length+" trouvé !");}
+    };
+  });
+  cnt();var ec=$("eggC");if(ec){ec.onclick=function(){toast("Cherche les œufs d’or cachés dans les pages du site…");};}
 })();
 </script>
 </body>
