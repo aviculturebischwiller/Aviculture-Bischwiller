@@ -1401,6 +1401,23 @@ html.standalone .isl.big .isl-b{opacity:1;transform:translate(-50%,0) scale(1);p
 .isl.on + .isl-g{opacity:.9;pointer-events:auto}
 .isl.big + .isl-g{transform:translateX(-50%) rotate(180deg)}
 html:not(.standalone) .isl-g,body.gaming .isl-g,body.sh-open .isl-g,body.lb-open .isl-g,body.cb-open .isl-g,body.vol-on .isl-g,body.intro .isl-g,body.xo .isl-g{display:none}
+
+/* carte interactive */
+.imap{margin-top:1rem}
+.imap-ph,.imap-m{border-radius:1.6rem;overflow:hidden;border:1px solid var(--g-line);box-shadow:var(--g-sh)}
+.imap-ph{display:grid;gap:.7rem;justify-items:center;text-align:center;padding:1.4rem 1rem;background:var(--g-fill)}
+.imap-ph[hidden]{display:none}
+.imap-ph p{margin:0;font-size:.9rem}
+.imap-ph button{padding:.7rem 1.3rem;border-radius:99px;border:0;background:var(--ac);color:var(--acfg);font-weight:700;font-family:inherit;cursor:pointer}
+.imap-m{height:21rem;isolation:isolate}
+.imap-m[hidden]{display:none}
+.imap-s{margin:.5rem .3rem 0;font-size:.78rem;opacity:.85;line-height:1.4}
+html:not([data-theme="light"]) .imap-m .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88)}
+.imap-m .leaflet-popup-content-wrapper{color:#161616;border-radius:1rem}
+.imap-pt{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:#fff;color:#000;font-size:.95rem;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.imap-ex{width:1.2rem;height:1.2rem;border-radius:50%;background:var(--ac);border:3px solid #fff;box-shadow:0 0 0 0 rgba(var(--acrgb),.6);animation:imp 1.8s infinite}
+@keyframes imp{to{box-shadow:0 0 0 1.3rem rgba(var(--acrgb),0)}}
+.imap-bus{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:#30d158;border:2px solid #fff;font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,.5)}
 </style>
 </head>
 <body data-tone="shell"><div class="lg-amb" aria-hidden="true"><i></i><i></i><i></i></div><script>document.body.classList.add("vol-on");setTimeout(function(){if(!window.__vol)document.body.classList.remove("vol-on")},4000)</script>
@@ -1601,7 +1618,7 @@ html:not(.standalone) .isl-g,body.gaming .isl-g,body.sh-open .isl-g,body.lb-open
           <div><dt>Quand</dt><dd>Samedi 16 et dimanche 17 janvier 2027</dd></div>
           <div><dt>Horaires</dt><dd>À venir</dd></div>
           <div><dt>Où</dt><dd>Salle Adrien Zeller, Bischwiller</dd></div>
-          <div class="info-map"><div class="map" id="mapBox"><iframe title="Carte : salle Adrien Zeller, Bischwiller" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" data-src="https://www.google.com/maps?q=Salle+Adrien+Zeller,+10+rue+des+Casernes,+67240+Bischwiller&amp;output=embed"></iframe><div class="map-ph"><p>La carte Google Maps est masquée pour protéger votre vie privée.</p><button type="button" id="mapGo">Afficher la carte</button></div></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Salle+Adrien+Zeller+10+rue+des+Casernes+67240+Bischwiller" target="_blank" rel="noopener">Ouvrir dans Google Maps ↗</a></div>
+          <div class="info-map"><div class="map" id="mapBox"><iframe title="Carte : salle Adrien Zeller, Bischwiller" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" data-src="https://www.google.com/maps?q=Salle+Adrien+Zeller,+10+rue+des+Casernes,+67240+Bischwiller&amp;output=embed"></iframe><div class="map-ph"><p>La carte Google Maps est masquée pour protéger votre vie privée.</p><button type="button" id="mapGo">Afficher la carte</button></div></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Salle+Adrien+Zeller+10+rue+des+Casernes+67240+Bischwiller" target="_blank" rel="noopener">Ouvrir dans Google Maps ↗</a><div class="imap" id="imapBox"><div class="imap-ph"><p>Carte interactive : l’expo, les arrêts autour et les bus Ritmo en direct.</p><button type="button" id="imapGo">Afficher la carte interactive</button></div><div class="imap-m" id="imapM" hidden></div><p class="imap-s" id="imapS" aria-live="polite"></p></div><a class="maplink" href="https://www.google.com/maps/dir/?api=1&amp;destination=Salle+Adrien+Zeller+10+rue+des+Casernes+67240+Bischwiller&amp;travelmode=transit" target="_blank" rel="noopener">Y aller en transports ↗</a></div>
         </dl>
         <div class="cd" data-cd role="timer" aria-live="off"><div class="cd-t">Ouverture dans</div><div class="cd-g"><div><b data-u="d">00</b><small>jours</small></div><div><b data-u="h">00</b><small>heures</small></div><div><b data-u="m">00</b><small>min</small></div><div><b data-u="s">00</b><small>sec</small></div></div></div>
         <div class="expo-act"><a class="btn" id="ics" href="#exposition" role="button">Ajouter à mon agenda</a><a class="btn alt" href="https://www.google.com/maps/dir/?api=1&amp;destination=Salle+Adrien+Zeller%2C+10+rue+des+Casernes%2C+67240+Bischwiller" target="_blank" rel="noopener">Itinéraire</a><button class="btn alt" type="button" id="share" hidden>Partager</button></div>
@@ -1827,7 +1844,7 @@ html:not(.standalone) .isl-g,body.gaming .isl-g,body.sh-open .isl-g,body.lb-open
 <tbody>
 <tr><td>Formulaire « Aide »</td><td>Nom, prénom, motif, téléphone ou e-mail, message</td><td>Répondre à votre demande (intérêt légitime de l’association, et votre demande)</td><td>12 mois après le dernier échange</td></tr>
 <tr><td>Formulaire « Inscription à l’exposition »</td><td>Nom, prénom, adresse, téléphone, race et nombre d’animaux</td><td>Organiser votre participation à l’exposition (mesures précontractuelles)</td><td>Jusqu’à la fin de l’exposition, puis 12 mois</td></tr>
-<tr><td>Poule savante (chat)</td><td>Votre question</td><td>Vous répondre. Elle n’est pas enregistrée par l’association. Si aucune réponse intégrée n’existe, des mots-clés sont envoyés à Wikipédia (Wikimedia Foundation, États-Unis). Ne saisissez aucune donnée personnelle. Même principe pour les fiches de races et les cartes de la basse-cour : lorsque vous touchez une race, son nom est envoyé à Wikipédia (Wikimedia Foundation, États-Unis), qui reçoit alors votre adresse IP, pour afficher le résumé et la photo.</td><td>Non conservée</td></tr>
+<tr><td>Poule savante (chat)</td><td>Votre question</td><td>Vous répondre. Elle n’est pas enregistrée par l’association. Si aucune réponse intégrée n’existe, des mots-clés sont envoyés à Wikipédia (Wikimedia Foundation, États-Unis). Ne saisissez aucune donnée personnelle. Même principe pour les fiches de races et les cartes de la basse-cour : lorsque vous touchez une race, son nom est envoyé à Wikipédia (Wikimedia Foundation, États-Unis), qui reçoit alors votre adresse IP, pour afficher le résumé et la photo. Carte interactive : quand vous l’affichez, votre adresse IP est transmise à OpenStreetMap (fonds de carte, recherche de l’adresse, arrêts) et au service de données de Ritmo (Zenbus) pour les bus en direct. Aucun cookie n’est déposé.</td><td>Non conservée</td></tr>
 <tr><td>Journaux techniques</td><td>Adresse IP, date, navigateur</td><td>Sécurité et fonctionnement, conservés par l’hébergeur (obligation légale)</td><td>12 mois maximum</td></tr>
 </tbody></table>
 <p>Aucune donnée n’est vendue ni utilisée pour de la prospection. Les champs marqués obligatoires sont nécessaires pour traiter votre demande ; sans eux, nous ne pouvons pas vous répondre.</p>
@@ -4092,6 +4109,78 @@ requestAnimationFrame(step);
     d.querySelector("button").onclick=function(){try{localStorage.setItem(k,"1");}catch(e){}d.classList.remove("on");setTimeout(function(){d.remove();},500);};
   }
   setTimeout(show,9000);
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById("imapBox"),go=document.getElementById("imapGo"),mEl=document.getElementById("imapM"),st=document.getElementById("imapS");
+  if(!box||!go){return;}
+  var RT="https://zenbus.net/gtfs/rt/poll.proto?dataset=haguenau",FALLBACK=[48.76823,7.85975],map=null,live={},timer=0,pos=FALLBACK;
+  function say(t){st.textContent=t;}
+  function el(t,c,x){var e=document.createElement(t);if(c){e.className=c;}if(x){e.textContent=x;}return e;}
+  function lib(cb){
+    if(window.L){cb();return;}
+    var l=document.createElement("link");l.rel="stylesheet";l.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(l);
+    var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";s.onload=cb;s.onerror=function(){say("Impossible de charger la carte pour le moment.");go.disabled=false;};document.head.appendChild(s);
+  }
+  function icon(h,c){return L.divIcon({className:"",html:h,iconSize:c,iconAnchor:[c[0]/2,c[1]/2],popupAnchor:[0,-c[1]/2]});}
+  function popup(a,b){var d=el("div");d.appendChild(el("b","",a));if(b){d.appendChild(el("br"));d.appendChild(el("span","",b));}return d;}
+  function geocode(){
+    return fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=fr&q="+encodeURIComponent("10 rue des Casernes, 67240 Bischwiller"))
+      .then(function(r){return r.json();}).then(function(j){if(j&&j[0]){pos=[+j[0].lat,+j[0].lon];return true;}return false;}).catch(function(){return false;});
+  }
+  function stops(){
+    var q='[out:json][timeout:20];(node["highway"="bus_stop"](around:700,'+pos[0]+','+pos[1]+');node["railway"="tram_stop"](around:700,'+pos[0]+','+pos[1]+');node["railway"="station"](around:1800,'+pos[0]+','+pos[1]+');node["railway"="halt"](around:1800,'+pos[0]+','+pos[1]+'););out body 120;';
+    return fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(q)}).then(function(r){return r.json();}).then(function(j){
+      var n=0;(j.elements||[]).forEach(function(e){
+        var t=e.tags||{},k=t.railway==="tram_stop"?["🚋","Arrêt de tram"]:(t.railway?["🚆","Gare"]:["🚌","Arrêt de bus"]);
+        L.marker([e.lat,e.lon],{icon:icon('<div class="imap-pt">'+k[0]+'</div>',[27,27])}).bindPopup(popup(t.name||k[1],t.name?k[1]:"")).addTo(map);n++;
+      });return n;
+    });
+  }
+  /* lecture minimale du flux GTFS-RT (protobuf) */
+  function pb(u,s,e){
+    var o={},p=s,dv=new DataView(u.buffer,u.byteOffset,u.byteLength);
+    function vi(){var v=0,sh=0,b;do{b=u[p++];v+=(b&127)*Math.pow(2,sh);sh+=7;}while(b&128);return v;}
+    while(p<e){var k=vi(),f=Math.floor(k/8),t=k%8,v;
+      if(t===0){v=vi();}else if(t===2){var l=vi();v=[p,p+l];p+=l;}else if(t===5){v=dv.getFloat32(p,true);p+=4;}else if(t===1){v=null;p+=8;}else{break;}
+      (o[f]=o[f]||[]).push(v);}
+    return o;
+  }
+  function str(u,r){return new TextDecoder().decode(u.subarray(r[0],r[1]));}
+  function poll(){
+    if(document.hidden||!mEl.offsetParent){return;}
+    fetch(RT,{cache:"no-store"}).then(function(r){if(!r.ok){throw 0;}return r.arrayBuffer();}).then(function(b){
+      var u=new Uint8Array(b),m=pb(u,0,u.length),seen={},n=0;
+      (m[2]||[]).forEach(function(r){
+        var e=pb(u,r[0],r[1]);if(!e[4]){return;}
+        var v=pb(u,e[4][0][0],e[4][0][1]);if(!v[2]){return;}
+        var p=pb(u,v[2][0][0],v[2][0][1]);if(!p[1]||!p[2]){return;}
+        var id=e[1]?str(u,e[1][0]):String(n),ll=[p[1][0],p[2][0]],age=v[5]?Math.round(Date.now()/1000-v[5][0]):null;
+        var info=(v[4]&&v[4][0]===1?"À l’arrêt":"En route")+(age!==null&&isFinite(age)&&age>=0?" · mis à jour il y a "+age+" s":"");
+        seen[id]=1;n++;
+        if(live[id]){live[id].setLatLng(ll);live[id].setPopupContent(popup("Bus Ritmo",info));}
+        else{live[id]=L.marker(ll,{icon:icon('<div class="imap-bus">🚌</div>',[30,30]),zIndexOffset:500}).bindPopup(popup("Bus Ritmo",info)).addTo(map);}
+      });
+      Object.keys(live).forEach(function(id){if(!seen[id]){map.removeLayer(live[id]);delete live[id];}});
+      say(n?"🟢 En direct : "+n+" bus Ritmo sur le réseau de Haguenau et Bischwiller. Mis à jour toutes les 15 s.":"Aucun bus Ritmo en circulation en ce moment.");
+    }).catch(function(){say("Bus en direct indisponibles pour le moment (flux inaccessible depuis ce site).");});
+  }
+  go.onclick=function(){
+    go.disabled=true;say("Chargement de la carte…");
+    lib(function(){
+      geocode().then(function(ok){
+        box.querySelector(".imap-ph").hidden=true;mEl.hidden=false;
+        map=L.map(mEl,{scrollWheelZoom:false}).setView(pos,15);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+        L.marker(pos,{icon:icon('<div class="imap-ex"></div>',[20,20]),zIndexOffset:1000}).bindPopup(popup("Exposition de pigeons","Salle Adrien Zeller · 16 et 17 janvier 2027")).addTo(map).openPopup();
+        say(ok?"Recherche des arrêts autour…":"Position approximative (centre de Bischwiller). Recherche des arrêts…");
+        stops().then(function(n){say((ok?"":"Position approximative. ")+n+" arrêt(s) et gare(s) autour. Recherche des bus en direct…");}).catch(function(){say("Arrêts indisponibles pour le moment.");});
+        poll();timer=setInterval(poll,15000);
+        addEventListener("hashchange",function(){setTimeout(function(){map.invalidateSize();},400);});
+      });
+    });
+  };
 })();
 </script>
 </body>
