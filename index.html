@@ -1082,7 +1082,7 @@ body.vol-on .nav,body.vol-on #coq,body.vol-on .hen-bubble,body.vol-on .hen-chat,
 function ap(t,a){var c=AC[a]||AC.blue;if(t==="dark"){H.removeAttribute("data-theme");}else{H.setAttribute("data-theme","light");}
 H.style.setProperty("--ac",c[0]);H.style.setProperty("--acrgb",c[1]);H.style.setProperty("--acfg",c[2]);H.style.setProperty("--gn",c[2]);
 var mt=document.querySelector('meta[name="theme-color"]');if(mt){mt.setAttribute("content",t==="dark"?"#05060a":"#f5f5f7");}}
-window.aviApply=ap;try{var o=JSON.parse(localStorage.getItem("avi-theme"))||{};ap(o.t,o.a);}catch(e){ap();}})();</script>
+window.aviApply=ap;ap();})();</script>
 <style id="glass-theme">
 /* ===== Style « verre » aux couleurs de l'aviculture : vert ferme, paille, jaune d'œuf, rouge de crête, crème ===== */
 :root{--gn:#2a1a0a;--g-fill:rgba(var(--bgrgb),.38);--g-line:rgba(var(--lnrgb),.38);--g-bf:blur(22px) saturate(1.6);
@@ -3835,7 +3835,7 @@ requestAnimationFrame(step);
 <script>
 (function(){
   var pal=document.getElementById("pal"),pp=document.getElementById("palP"),st={t:"light",a:"blue"};
-  try{var o=JSON.parse(localStorage.getItem("avi-theme"));if(o){st.t=o.t||"light";st.a=o.a||"blue";}}catch(e){}
+  
   function paint(){[].forEach.call(pp.querySelectorAll("button"),function(b){var on=b.dataset.t?b.dataset.t===st.t:b.dataset.a===st.a;b.setAttribute("aria-pressed",on);});}
   function save(){window.aviApply(st.t,st.a);try{localStorage.setItem("avi-theme",JSON.stringify(st));}catch(e){}paint();}
   pp.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.t){st.t=b.dataset.t;}else{st.a=b.dataset.a;}save();});
@@ -4251,5 +4251,100 @@ requestAnimationFrame(step);
   };
 })();
 </script>
+<!-- Thèmes de fête : Noël (1-27 déc.) et Nouvel An (1-7 janv.), heure de Paris. Aperçu : ?fete=noel ou ?fete=an -->
+<style>
+.fete-c{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
+.fete-g{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:44px;z-index:49;pointer-events:none;width:100%}
+.fete-g .b{animation:feteB 2.4s ease-in-out infinite}
+@keyframes feteB{50%{opacity:.4}}
+.fete-p{position:fixed;left:.75rem;bottom:calc(env(safe-area-inset-bottom,0px) + .75rem);z-index:55;display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 8.5rem);padding:.45rem .5rem .45rem 1rem;border-radius:999px;background:#7d1128;color:#fff6df;border:1px solid #e8c36a;box-shadow:0 8px 24px #0004;font:600 .9rem/1.3 system-ui,sans-serif}
+.fete-p.an{background:#0d1638}
+.fete-p button{flex:none;width:2rem;height:2rem;border:0;border-radius:50%;background:#ffffff22;color:inherit;font-size:1.1rem;cursor:pointer}
+.fete-o{position:fixed;inset:0;z-index:950;display:grid;place-items:center;text-align:center;padding:1rem;background:radial-gradient(120% 90% at 50% 100%,#26357a,#070b22 70%);color:#fff6df;cursor:pointer;transition:opacity .9s}
+.fete-o canvas{position:absolute;inset:0;width:100%;height:100%}
+.fete-o div{position:relative;font-family:Georgia,"Times New Roman",serif}
+.fete-o p{margin:0;font-size:clamp(1.6rem,7vw,3rem);font-style:italic}
+.fete-o strong{display:block;font-size:clamp(5.5rem,30vw,15rem);line-height:1.05;background:linear-gradient(170deg,#fff3c4 20%,#e8b64c 55%,#fff0b8 70%,#b9822b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fete-o small{display:block;font-size:1rem;opacity:.85}
+</style>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search).get("fete");
+  var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Paris",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date()),d={};
+  p.forEach(function(x){d[x.type]=+x.value;});
+  var mode=q==="noel"||q==="an"?q:d.month===12&&d.day<=27?"noel":d.month===1&&d.day<=7?"an":null;
+  if(!mode)return;
+  var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var year=d.month===12?d.year+1:d.year;
+  function el(tag,cls,html){var e=document.createElement(tag);e.className=cls;if(html)e.innerHTML=html;document.body.appendChild(e);return e;}
+  function fit(c){var r=Math.min(devicePixelRatio||1,2),x=c.getContext("2d");c.width=innerWidth*r;c.height=innerHeight*r;x.setTransform(r,0,0,r,0,0);return x;}
+  function rnd(a,b){return a+Math.random()*(b-a);}
+
+  var pill=el("div","fete-p"+(mode==="an"?" an":""),"<span>"+(mode==="noel"?"🎄 Joyeux Noël à toutes et à tous !":"🥂 Belle et heureuse année "+year+" !")+'</span><button type="button" aria-label="Fermer le décor de fête">×</button>');
+  var deco=[pill],stop=false;
+  pill.querySelector("button").onclick=function(){stop=true;deco.forEach(function(e){e.remove();});};
+
+  if(mode==="noel"){
+    var g=document.createElementNS("http://www.w3.org/2000/svg","svg");g.setAttribute("class","fete-g");g.setAttribute("aria-hidden","true");
+    function garland(){
+      var h="",w=innerWidth,n=Math.ceil(w/130),s=w/n,col=["#e5383b","#ffc93c","#2a9d5c","#3a86ff"],k=0;
+      for(var i=0;i<n;i++){
+        var x=i*s;h+='<path d="M'+x+' 2Q'+(x+s/2)+' 36 '+(x+s)+' 2" fill="none" stroke="#1f5c3a" stroke-width="3"/>';
+        [.2,.5,.8].forEach(function(t){
+          var bx=x+s*t,by=2+68*t*(1-t),c=col[k%4];
+          h+='<g class="b" style="animation-delay:-'+(k++%4)*.6+'s"><ellipse cx="'+bx+'" cy="'+(by+9)+'" rx="5" ry="7.5" fill="'+c+'" style="filter:drop-shadow(0 0 5px '+c+')"/><rect x="'+(bx-3)+'" y="'+by+'" width="6" height="4" fill="#555"/></g>';
+        });
+      }
+      g.innerHTML=h;
+    }
+    document.body.appendChild(g);deco.push(g);garland();addEventListener("resize",garland);
+  }
+  if(calm)return;
+
+  var c=el("canvas","fete-c"),x=fit(c);c.setAttribute("aria-hidden","true");deco.push(c);
+  addEventListener("resize",function(){x=fit(c);});
+  var gold=["#e8b64c","#f6d77a","#b9822b","#c9d1ee"];
+  var flakes=Array.from({length:innerWidth<700?45:100},function(){return{x:Math.random(),y:Math.random(),r:rnd(1.5,4),v:rnd(.4,1.2),a:rnd(0,6)};});
+  (function fall(){
+    if(stop)return;
+    x.clearRect(0,0,innerWidth,innerHeight);
+    flakes.forEach(function(f,i){
+      f.y+=f.v/innerHeight;f.a+=.02;if(f.y>1.02){f.y=-.02;f.x=Math.random();}
+      var px=f.x*innerWidth+Math.sin(f.a)*14,py=f.y*innerHeight;
+      if(mode==="noel"){
+        x.beginPath();x.arc(px,py,f.r,0,7);x.fillStyle="#fff";x.shadowColor="#5b7db1";x.shadowBlur=5;x.fill();
+      }else if(i%2){
+        x.save();x.translate(px,py);x.rotate(f.a);x.fillStyle=gold[i%4];x.fillRect(-f.r,-f.r/2,f.r*2,f.r*Math.abs(Math.cos(f.a*2))+1);x.restore();
+      }
+    });
+    requestAnimationFrame(fall);
+  })();
+
+  var seen=false;try{seen=sessionStorage.getItem("fete-an")==="1";}catch(e){}
+  if(mode!=="an"||(seen&&!q))return;
+  function show(){
+    try{sessionStorage.setItem("fete-an","1");}catch(e){}
+    var o=el("div","fete-o",'<canvas></canvas><div><p>Bonne année</p><strong>'+year+'</strong><p>Société d’Aviculture de Bischwiller</p><small>Toucher pour entrer</small></div>');
+    var fc=o.querySelector("canvas"),f=fit(fc),parts=[],last=0,done=false;
+    var cols=["#ffd66b","#ff6b8b","#7ee0ff","#b69cff","#8df0a8","#fff3c4"];
+    function close(){if(done)return;done=true;o.style.opacity=0;setTimeout(function(){o.remove();},900);}
+    o.onclick=close;setTimeout(close,7500);
+    (function boom(t){
+      if(!o.isConnected)return;
+      f.globalCompositeOperation="destination-out";f.fillStyle="rgba(0,0,0,.18)";f.fillRect(0,0,innerWidth,innerHeight);
+      f.globalCompositeOperation="lighter";
+      if(t-last>420){last=t;var cx=rnd(.1,.9)*innerWidth,cy=rnd(.08,.55)*innerHeight,col=cols[Math.floor(rnd(0,6))];
+        for(var i=0;i<70;i++){var a=i/70*6.283,s=rnd(1,4.2);parts.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:col});}}
+      parts=parts.filter(function(k){k.x+=k.vx;k.y+=k.vy;k.vx*=.97;k.vy=k.vy*.97+.035;k.l-=.014;if(k.l<=0)return false;f.globalAlpha=k.l;f.fillStyle=k.c;f.beginPath();f.arc(k.x,k.y,2.2,0,7);f.fill();return true;});
+      f.globalAlpha=1;requestAnimationFrame(boom);
+    })(0);
+  }
+  (function wait(){
+    var busy=["intro","ld"].some(function(id){var e=document.getElementById(id);if(!e)return false;var s=getComputedStyle(e),r=e.getBoundingClientRect();return s.display!=="none"&&s.visibility!=="hidden"&&r.height>0&&r.bottom>10;});
+    if(busy)setTimeout(wait,300);else show();
+  })();
+})();
+</script>
+<style>#pal,#palP,.a2{display:none!important}</style>
 </body>
 </html>
